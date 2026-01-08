@@ -1,0 +1,27 @@
+id,name,category,price,stock,status,brand,description,image,created_at
+1,Air Jordan 1 Retro,sneakers,170,25,active,Nike,Classic basketball sneakers,https://picsum.photos/seed/jordan1/200/200.jpg,2026-01-04T17:00:00
+2,Nike Air Max 90,sneakers,120,30,active,Nike,Classic running shoes with air cushioning,https://picsum.photos/seed/airmax90/200/200.jpg,2026-01-04T17:00:00
+3,Adidas Ultraboost,sneakers,180,20,active,Adidas,High-performance running shoes,https://picsum.photos/seed/ultraboost/200/200.jpg,2026-01-04T17:00:00
+4,Rolex Submariner,watches,8500,5,active,Rolex,Luxury diving watch,https://picsum.photos/seed/rolex/200/200.jpg,2026-01-04T17:00:00
+5,Omega Speedmaster,watches,4500,8,active,Omega,Professional chronograph watch,https://picsum.photos/seed/omega/200/200.jpg,2026-01-04T17:00:00
+6,Tag Heuer Carrera,watches,3200,12,active,Tag Heuer,Sport luxury chronograph,https://picsum.photos/seed/tagheuer/200/200.jpg,2026-01-04T17:00:00
+7,Louis Vuitton Backpack,bags,1200,15,active,Louis Vuitton,Designer leather backpack,https://picsum.photos/seed/lvbag/200/200.jpg,2026-01-04T17:00:00
+8,Gucci Shoulder Bag,bags,980,20,active,Gucci,Luxury leather shoulder bag,https://picsum.photos/seed/guccibag/200/200.jpg,2026-01-04T17:00:00
+9,Prada Tote Bag,bags,1500,10,active,Prada,Designer tote bag in premium leather,https://picsum.photos/seed/pradabag/200/200.jpg,2026-01-04T17:00:00
+10,Chanel No.5,perfumes,150,50,active,Chanel,Iconic women's fragrance,https://picsum.photos/seed/chanel5/200/200.jpg,2026-01-04T17:00:00
+11,Dior Sauvage,perfumes,120,40,active,Dior,Modern men's fragrance,https://picsum.photos/seed/sauvage/200/200.jpg,2026-01-04T17:00:00
+12,Tom Ford Black Orchid,perfumes,180,25,active,Tom Ford,Luxury unisex fragrance,https://picsum.photos/seed/blackorchid/200/200.jpg,2026-01-04T17:00:00
+13,Hermès Birkin,luxury,12000,3,active,Hermès,Ultimate luxury handbag,https://picsum.photos/seed/birkin/200/200.jpg,2026-01-04T17:00:00
+14,Gucci Horsebit 1955,luxury,2800,8,active,Gucci,Classic luxury shoulder bag,https://picsum.photos/seed/horsebit/200/200.jpg,2026-01-04T17:00:00
+15,Chanel Classic Flap,luxury,6500,6,active,Chanel,Iconic quilted leather bag,https://picsum.photos/seed/flap/200/200.jpg,2026-01-04T17:00:00
+16,Jason Markk Cleaner,sneaker_care,25,100,active,Jason Markk,Premium sneaker cleaning solution,https://picsum.photos/seed/cleaner/200/200.jpg,2026-01-04T17:00:00
+17,Crep Protect Spray,sneaker_care,20,80,active,Crep Protect,Water and stain repellent spray,https://picsum.photos/seed/crepprotect/200/200.jpg,2026-01-04T17:00:00
+18,Sneaker Shields,sneaker_care,15,60,active,Sneaker Shields,Toe box protection for sneakers,https://picsum.photos/seed/shields/200/200.jpg,2026-01-04T17:00:00
+19,Adidas Adilette,slides,35,45,active,Adidas,Classic shower slides,https://picsum.photos/seed/adilette/200/200.jpg,2026-01-04T17:00:00
+20,Nike Benassi,slides,30,50,active,Nike,Comfortable pool slides,https://picsum.photos/seed/benassi/200/200.jpg,2026-01-04T17:00:00
+12e2f562-3999-4bc8-afd3-8f9ea4323e34,ABC,luxury,1200,100,active,,,,2026-01-04T17:47:32.579329
+afa20f11-5329-4ee6-8a99-ace4b81c30da,ABC,luxury,1200,100,active,Nike,,,2026-01-04T17:52:36.193953
+8c9203f6-7c10-4be1-ba6a-dfa34ba41840,Air Jordan 1,sneakers,17000,25,active,Nike,Air Jordan 1,https://picsum.photos/seed/airjordan1new/200/200.jpg,2026-01-04T18:14:03.985095
+b006ee61-c579-4183-9575-c56c5810fe62,ABD,watches,4000,100,active,Nike,watch,https://picsum.photos/seed/abdwatch/200/200.jpg,2026-01-04T18:21:28.440356
+8c8177d5-2068-4303-979f-e43fc0b9220c,Test Product,watches,5000,10,active,Test,Test,,2026-01-04T19:06:24.325587
+bdc7150a-4dc7-4190-ab3b-23246953f740,ABF,sneakers,12000,100,active,Nike,,/uploads/b6a81495-9618-4dda-a126-eebdc4fccbc2.jpeg,2026-01-04T19:08:41.813014

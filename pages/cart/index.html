@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Cart | Sneaker Pehno</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700;900&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@48,400,0,0"
+        rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        body: ["Urbanist", "sans-serif"],
+                    },
+                    colors: {
+                        primary: "#E2E0C8",
+                        secondary: "#8C7C74",
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-white text-gray-900 font-body transition-colors duration-300">
+
+    <!-- Marquee Top Bar -->
+    <div class="bg-[#14110F] text-white py-2 px-4 overflow-hidden border-b border-[#2A2624] relative z-[60]">
+        <div class="flex items-center justify-between">
+            <div class="flex-1 overflow-hidden relative flex">
+                <div
+                    class="whitespace-nowrap animate-marquee flex gap-8 text-[10px] font-bold tracking-[0.2em] uppercase items-center pr-8">
+                    <span>Sneaker Pehno - New Drop Now Live - Get Your Pairs Now</span>
+                    <span class="mx-2">•</span>
+                    <span>Sneaker Pehno - New Drop Now Live - Get Your Pairs Now</span>
+                    <span class="mx-2">•</span>
+                    <span>Sneaker Pehno - New Drop Now Live - Get Your Pairs Now</span>
+                </div>
+                <div
+                    class="whitespace-nowrap animate-marquee flex gap-8 text-[10px] font-bold tracking-[0.2em] uppercase items-center pr-8">
+                    <span>Sneaker Pehno - New Drop Now Live - Get Your Pairs Now</span>
+                    <span class="mx-2">•</span>
+                    <span>Sneaker Pehno - New Drop Now Live - Get Your Pairs Now</span>
+                    <span class="mx-2">•</span>
+                    <span>Sneaker Pehno - New Drop Now Live - Get Your Pairs Now</span>
+                </div>
+            </div>
+            <div class="pl-6 border-l border-[#2A2624] flex items-center justify-center">
+                <span class="material-symbols-outlined text-sm">photo_camera</span>
+            </div>
+        </div>
+    </div>
+
+    <nav class="relative w-full z-50 bg-[#14110F] text-white border-b border-[#2A2624]">
+        <div class="max-w-full mx-auto px-6 lg:px-12">
+            <!-- Main Header Top Analysis: Search - Logo - Actions -->
+            <div class="flex items-center justify-between h-44 max-w-6xl mx-auto">
+                <div class="flex-1 flex justify-start items-center relative z-50">
+                    <div class="flex items-center">
+                        <button id="search-toggle"
+                            class="text-white hover:text-gray-300 transition-colors focus:outline-none z-20 relative">
+                            <span class="material-symbols-outlined text-2xl font-light">search</span>
+                        </button>
+                        <div id="search-container"
+                            class="absolute left-0 pl-10 h-10 flex items-center transition-all duration-500 ease-out origin-left w-0 opacity-0 overflow-hidden">
+                            <input id="search-input" type="text"
+                                class="w-[250px] bg-[#1a1a1a] text-white border border-[#333] backdrop-blur-md px-4 py-2 rounded-full text-sm placeholder-gray-500 focus:outline-none focus:border-white/40 focus:bg-[#222] transition-colors shadow-2xl"
+                                class="bg-transparent border-none outline-none text-sm w-full font-bold uppercase tracking-wider placeholder-gray-400 text-black"
+                                placeholder="Search products..." autocomplete="off" />
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex-shrink-0 flex items-center justify-center px-12">
+                    <div class="relative w-48 h-48 flex items-center justify-center -mb-4 z-10">
+                        <a href="../../code.html">
+                            <img src="../../logo.png" alt="Sneaker Pehno Logo" class="w-full h-full object-contain" />
+                        </a>
+                    </div>
+                </div>
+
+                <div class="flex-1 flex justify-end items-center gap-6">
+                    <button id="profile-btn" class="text-white hover:text-gray-300 transition-colors relative group">
+                        <span class="material-symbols-outlined text-2xl font-light" id="profile-icon">person</span>
+                        <!-- Tooltip/Dropdown for Logged In User -->
+                        <div id="profile-dropdown"
+                            class="absolute right-0 top-full mt-2 w-48 bg-white text-gray-900 rounded-lg shadow-xl py-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50 text-left">
+                            <div class="px-4 py-2 border-b border-gray-100">
+                                <p class="text-xs text-gray-500">Welcome,</p>
+                                <p class="font-bold truncate" id="user-name">Guest</p>
+                            </div>
+                            <a href='/pages/auth/' id="action-login"
+                                class="block px-4 py-2 text-sm hover:bg-gray-50">Sign In /
+                                Sign Up</a>
+                            <a href="#" id="action-logout"
+                                class="block px-4 py-2 text-sm text-red-600 hover:bg-gray-50 hidden">Logout</a>
+                        </div>
+                    </button>
+                    <!-- Day/Night Toggle Button -->
+                    <button id="theme-toggle" class="text-white hover:text-gray-300 transition-colors"
+                        aria-label="Toggle Dark Mode">
+                        <span class="material-symbols-outlined text-2xl font-light" id="theme-icon">light_mode</span>
+                    </button>
+                    <!-- Cart Button -->
+                    <a href="#" class="text-white hover:text-gray-300 transition-colors relative">
+                        <span class="material-symbols-outlined text-2xl font-light">shopping_bag</span>
+                        <span id="cart-count"
+                            class="absolute -top-1 -right-1 bg-white text-black text-[10px] font-bold h-4 w-4 flex items-center justify-center rounded-full hidden">0</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Navigation Links -->
+            <div class="flex items-center justify-center py-6">
+                <div class="hidden md:flex space-x-8 lg:space-x-10">
+                    <a href="../../code.html"
+                        class="text-gray-400 hover:text-white text-xs font-bold uppercase tracking-[0.15em] transition-colors">Home</a>
+                    <a href="../sneakers/"
+                        class="text-gray-400 hover:text-white text-xs font-bold uppercase tracking-[0.15em] transition-colors">Sneakers</a>
+                    <a href="../luxury/"
+                        class="text-gray-400 hover:text-white text-xs font-bold uppercase tracking-[0.15em] transition-colors">Luxury</a>
+                    <a href="../sneaker_care/"
+                        class="text-gray-400 hover:text-white text-xs font-bold uppercase tracking-[0.15em] transition-colors">Sneaker
+                        Care</a>
+                    <a href="../watches/"
+                        class="text-gray-400 hover:text-white text-xs font-bold uppercase tracking-[0.15em] transition-colors">Watches</a>
+                    <a href="../slides/"
+                        class="text-gray-400 hover:text-white text-xs font-bold uppercase tracking-[0.15em] transition-colors">Slides</a>
+                    <a href="../perfumes/"
+                        class="text-gray-400 hover:text-white text-xs font-bold uppercase tracking-[0.15em] transition-colors">Perfumes</a>
+                    <a href="../bags/"
+                        class="text-gray-400 hover:text-white text-xs font-bold uppercase tracking-[0.15em] transition-colors">Bags</a>
+                </div>
+                <!-- Mobile Menu Button removed/hidden for now to match desktop parity request -->
+            </div>
+        </div>
+    </nav>
+    <div class="h-40 bg-black"></div>
+
+    <!-- Wishlist Tab -->
+    <div class="fixed right-0 top-1/2 -translate-y-1/2 z-40 hidden md:block">
+        <div
+            class="bg-white rounded-l-lg shadow-lg py-3 px-1.5 flex flex-col items-center gap-2 cursor-pointer hover:bg-gray-50 transition-colors border-y border-l border-gray-200">
+            <span
+                class="writing-mode-vertical text-[10px] font-bold tracking-widest uppercase transform rotate-180 text-black"
+                style="writing-mode: vertical-rl;">Wishlist</span>
+            <div class="w-6 h-6 rounded-full bg-black flex items-center justify-center mt-1">
+                <span class="material-symbols-outlined text-[14px] text-red-600 fill-current">favorite</span>
+            </div>
+        </div>
+    </div>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 min-h-[60vh]">
+
+        <!-- Header Title -->
+        <h1 class="text-4xl md:text-5xl font-black uppercase text-gray-900 mb-12">Your Cart</h1>
+
+        <!-- Empty State (Hidden by default) -->
+        <div id="empty-cart-state" class="hidden flex flex-col items-center justify-center py-20 text-center">
+            <span class="material-symbols-outlined text-gray-300 text-9xl mb-6">shopping_bag</span>
+            <h2 class="text-2xl font-bold uppercase tracking-wider mb-2">Your Bag is Empty</h2>
+            <p class="text-gray-500 mb-8">Looks like you haven't added any gear yet.</p>
+            <a href="../../pages/sneakers/"
+                class="inline-block bg-black text-white px-10 py-4 text-sm font-bold uppercase tracking-widest hover:bg-gray-800 transition-colors">
+                Explore Sneakers
+            </a>
+        </div>
+
+        <!-- Full State -->
+        <div id="full-cart-state">
+            <!-- Table Headers -->
+            <div
+                class="grid grid-cols-12 gap-4 border-b border-gray-200 pb-4 text-xs font-bold text-gray-400 uppercase tracking-widest">
+                <div class="col-span-6">Product</div>
+                <div class="col-span-3">Quantity</div>
+                <div class="col-span-3 text-right pr-4">Total</div>
+            </div>
+
+            <!-- Cart Items Container -->
+            <div id="cart-items-container" class="mb-12">
+                <!-- Javascript will inject rows here -->
+            </div>
+
+            <!-- Footer / Summary -->
+            <div class="flex flex-col items-end border-t border-gray-200 pt-8">
+                <div class="flex items-center justify-between w-full md:w-96 mb-2">
+                    <span class="font-bold text-lg">Estimated total</span>
+                    <span id="cart-total" class="font-bold text-lg">Rs. 0.00</span>
+                </div>
+                <p class="text-xs text-gray-500 mb-8 w-full md:w-96 text-right">Taxes, discounts and shipping calculated
+                    at checkout.</p>
+
+                <button onclick="window.location.href='../checkout/'"
+                    class="w-full md:w-96 bg-black text-white py-4 font-bold uppercase tracking-widest hover:bg-gray-900 transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-black">
+                    Check out
+                </button>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-black text-white py-12 border-t border-gray-900">
+        <div class="max-w-[1920px] mx-auto px-4 lg:px-12 text-center">
+            <p class="text-xs text-gray-500">&copy; 2026, SNEAKER PEHNO, Built by Rohit R &middot; Privacy policy</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <!-- Important: Load local storage helper -->
+    <script src="../../assets/js/cart.js"></script>
+    <script>
+        // --- Day/Night Toggle Logic ---
+        const toggleButton = document.getElementById('theme-toggle');
+        const themeIcon = document.getElementById('theme-icon');
+        const htmlElement = document.documentElement;
+
+        // Check local storage or system preference
+        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            htmlElement.classList.add('dark');
+            if (themeIcon) themeIcon.textContent = 'dark_mode';
+        } else {
+            htmlElement.classList.remove('dark');
+            if (themeIcon) themeIcon.textContent = 'light_mode';
+        }
+
+        if (toggleButton) {
+            toggleButton.addEventListener('click', () => {
+                if (htmlElement.classList.contains('dark')) {
+                    htmlElement.classList.remove('dark');
+                    localStorage.theme = 'light';
+                    themeIcon.textContent = 'light_mode';
+                } else {
+                    htmlElement.classList.add('dark');
+                    localStorage.theme = 'dark';
+                    themeIcon.textContent = 'dark_mode';
+                }
+            });
+        }
+
+        // Search Toggle Logic
+        const searchInput = document.getElementById('search-input');
+        const searchToggle = document.getElementById('search-toggle');
+        const searchContainer = document.getElementById('search-container');
+
+        if (searchToggle && searchContainer && searchInput) {
+            searchToggle.addEventListener('click', function (e) {
+                e.stopPropagation();
+                const isOpen = searchContainer.classList.contains('active');
+
+                if (isOpen) {
+                    searchContainer.classList.remove('active');
+                    searchContainer.classList.remove('w-[280px]', 'opacity-100');
+                    searchContainer.classList.add('w-0', 'opacity-0');
+                    searchInput.blur();
+                } else {
+                    searchContainer.classList.add('active');
+                    searchContainer.classList.remove('w-0', 'opacity-0');
+                    searchContainer.classList.add('w-[280px]', 'opacity-100');
+                    setTimeout(() => searchInput.focus(), 100);
+                }
+            });
+
+            document.addEventListener('click', function (e) {
+                if (!searchContainer.contains(e.target) && !searchToggle.contains(e.target)) {
+                    searchContainer.classList.remove('active');
+                    searchContainer.classList.remove('w-[280px]', 'opacity-100');
+                    searchContainer.classList.add('w-0', 'opacity-0');
+                }
+            });
+
+            searchInput.addEventListener('keypress', function (e) {
+                if (e.key === 'Enter') {
+                    const query = this.value.trim();
+                    if (query) {
+                        // Go up one level to search page
+                        window.location.href = `../../pages/search/?q=${encodeURIComponent(query)}`;
+                    }
+                }
+            });
+        }
+
+        // Profile / Auth Logic
+        document.addEventListener('DOMContentLoaded', () => {
+            const user = JSON.parse(localStorage.getItem('user'));
+            const profileBtn = document.getElementById('profile-btn');
+            const userNameEl = document.getElementById('user-name');
+            const actionLogin = document.getElementById('action-login');
+            const actionLogout = document.getElementById('action-logout');
+
+            if (user && user.name) {
+                // User is logged in
+                if (userNameEl) userNameEl.textContent = user.name;
+                if (actionLogin) actionLogin.classList.add('hidden');
+                if (actionLogout) actionLogout.classList.remove('hidden');
+            } else {
+                // User is guest
+                if (userNameEl) userNameEl.textContent = 'Guest';
+                if (actionLogin) actionLogin.classList.remove('hidden');
+                if (actionLogout) actionLogout.classList.add('hidden');
+            }
+
+            // Handle Clicks
+            if (profileBtn) {
+                profileBtn.addEventListener('click', () => {
+                    if (!user) {
+                        window.location.href = '/pages/auth/';
+                    }
+                });
+            }
+
+            if (actionLogin) {
+                actionLogin.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    window.location.href = '/pages/auth/';
+                });
+            }
+
+            if (actionLogout) {
+                actionLogout.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    localStorage.removeItem('user');
+                    window.location.reload();
+                });
+            }
+        });
+    </script>
+
+</body>
+
+</html>
+

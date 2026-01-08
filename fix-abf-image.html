@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Fix Image Upload</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="p-8">
+    <h1 class="text-2xl font-bold mb-4">Fix ABF Product Image</h1>
+    
+    <div class="mb-4">
+        <p class="mb-2">Current ABF product has no image. Let's upload one:</p>
+        <input type="file" id="imageFile" accept="image/*" class="border p-2 mb-2">
+        <button onclick="uploadAndFix()" class="bg-blue-500 text-white px-4 py-2 rounded">Upload Image & Fix Product</button>
+    </div>
+    
+    <div id="result" class="mb-4 p-4 bg-gray-100 rounded"></div>
+    <div id="imagePreview" class="mb-4"></div>
+    
+    <script>
+        async function uploadAndFix() {
+            const fileInput = document.getElementById('imageFile');
+            const result = document.getElementById('result');
+            const preview = document.getElementById('imagePreview');
+            
+            if (!fileInput.files[0]) {
+                result.innerHTML = 'Please select an image file';
+                return;
+            }
+            
+            // Step 1: Upload the image
+            const formData = new FormData();
+            formData.append('image', fileInput.files[0]);
+            
+            try {
+                result.innerHTML = 'Uploading image...';
+                
+                const uploadResponse = await fetch('/api/upload', {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                const uploadResult = await uploadResponse.json();
+                console.log('Upload result:', uploadResult);
+                
+                if (!uploadResult.url) {
+                    throw new Error('Upload failed: ' + (uploadResult.error || 'Unknown error'));
+                }
+                
+                // Step 2: Update the ABF product with the image URL
+                const productData = {
+                    name: 'ABF',
+                    category: 'sneakers',
+                    price: 12000,
+                    stock: 100,
+                    description: '',
+                    image: uploadResult.url,
+                    brand: 'Nike',
+                    status: 'active'
+                };
+                
+                result.innerHTML = 'Image uploaded! Updating product...';
+                
+                const updateResponse = await fetch('/api/admin/products/bdc7150a-4dc7-4190-ab3b-23246953f740', {
+                    method: 'PUT',
+                    headers: { 
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(productData)
+                });
+                
+                const updateResult = await updateResponse.json();
+                console.log('Update result:', updateResult);
+                
+                if (updateResponse.ok) {
+                    result.innerHTML = `
+                        <div class="text-green-600">✅ Success!</div>
+                        <div>Image uploaded and product updated!</div>
+                        <div>Image URL: ${uploadResult.url}</div>
+                        <div>Refresh the frontend to see the change.</div>
+                    `;
+                    preview.innerHTML = `<img src="${uploadResult.url}" alt="ABF Product Image" class="max-w-sm border rounded">`;
+                } else {
+                    throw new Error('Update failed: ' + (updateResult.error || 'Unknown error'));
+                }
+                
+            } catch (error) {
+                console.error('Error:', error);
+                result.innerHTML = `<div class="text-red-600">❌ Error: ${error.message}</div>`;
+            }
+        }
+    </script>
+</body>
+</html>

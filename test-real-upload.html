@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Real Upload</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="p-8">
+    <h1 class="text-2xl font-bold mb-4">Test Real Image Upload</h1>
+    
+    <div class="mb-4">
+        <input type="file" id="fileInput" accept="image/*" class="border p-2 mb-2">
+        <button onclick="uploadImage()" class="bg-blue-500 text-white px-4 py-2 rounded">Upload Image</button>
+    </div>
+    
+    <div id="result" class="mb-4 p-4 bg-gray-100 rounded"></div>
+    <div id="imagePreview" class="mb-4"></div>
+    
+    <div class="mb-4">
+        <h2 class="font-bold mb-2">Test Product Creation with Image:</h2>
+        <input type="text" id="productName" placeholder="Product Name" class="border p-2 mb-2 w-full">
+        <input type="number" id="productPrice" placeholder="Price" class="border p-2 mb-2 w-full">
+        <button onclick="createProduct()" class="bg-green-500 text-white px-4 py-2 rounded">Create Product</button>
+    </div>
+    
+    <div id="productResult" class="p-4 bg-gray-100 rounded"></div>
+    
+    <script>
+        let uploadedImageUrl = '';
+        
+        async function uploadImage() {
+            const fileInput = document.getElementById('fileInput');
+            const result = document.getElementById('result');
+            const preview = document.getElementById('imagePreview');
+            
+            if (!fileInput.files[0]) {
+                result.innerHTML = 'Please select a file';
+                return;
+            }
+            
+            const formData = new FormData();
+            formData.append('image', fileInput.files[0]);
+            
+            try {
+                console.log('Uploading image...');
+                const response = await fetch('/api/upload', {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                const uploadResult = await response.json();
+                console.log('Upload response:', uploadResult);
+                
+                if (uploadResult.url) {
+                    uploadedImageUrl = uploadResult.url;
+                    result.innerHTML = `
+                        <div class="text-green-600">✅ Upload successful!</div>
+                        <div>URL: ${uploadResult.url}</div>
+                        <div>Filename: ${uploadResult.filename}</div>
+                    `;
+                    preview.innerHTML = `<img src="${uploadResult.url}" alt="Uploaded image" class="max-w-sm border rounded">`;
+                } else {
+                    result.innerHTML = `<div class="text-red-600">❌ Upload failed: ${uploadResult.error || 'Unknown error'}</div>`;
+                }
+            } catch (error) {
+                console.error('Upload error:', error);
+                result.innerHTML = `<div class="text-red-600">❌ Upload error: ${error.message}</div>`;
+            }
+        }
+        
+        async function createProduct() {
+            const name = document.getElementById('productName').value;
+            const price = document.getElementById('productPrice').value;
+            const result = document.getElementById('productResult');
+            
+            if (!name || !price) {
+                result.innerHTML = '<div class="text-red-600">Please fill in product details</div>';
+                return;
+            }
+            
+            if (!uploadedImageUrl) {
+                result.innerHTML = '<div class="text-red-600">Please upload an image first</div>';
+                return;
+            }
+            
+            const productData = {
+                name: name,
+                category: 'watches',
+                price: parseFloat(price),
+                stock: 100,
+                description: 'Test product with uploaded image',
+                image: uploadedImageUrl,
+                brand: 'Test Brand',
+                status: 'active'
+            };
+            
+            try {
+                console.log('Creating product...', productData);
+                const response = await fetch('/api/admin/products', {
+                    method: 'POST',
+                    headers: { 
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(productData)
+                });
+                
+                const createResult = await response.json();
+                console.log('Create response:', createResult);
+                
+                if (response.ok) {
+                    result.innerHTML = `
+                        <div class="text-green-600">✅ Product created successfully!</div>
+                        <div>ID: ${createResult.id || 'Generated'}</div>
+                        <div>Image URL: ${uploadedImageUrl}</div>
+                    `;
+                } else {
+                    result.innerHTML = `<div class="text-red-600">❌ Failed to create product: ${createResult.error || 'Unknown error'}</div>`;
+                }
+            } catch (error) {
+                console.error('Create error:', error);
+                result.innerHTML = `<div class="text-red-600">❌ Create error: ${error.message}</div>`;
+            }
+        }
+    </script>
+</body>
+</html>

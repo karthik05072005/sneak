@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Upload Now</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="p-8">
+    <h1 class="text-2xl font-bold mb-4">Test Image Upload Right Now</h1>
+    
+    <div class="mb-4">
+        <input type="file" id="fileInput" accept="image/*" class="border p-2 mb-2">
+        <button onclick="testUpload()" class="bg-blue-500 text-white px-4 py-2 rounded">Test Upload</button>
+    </div>
+    
+    <div id="result" class="mb-4 p-4 bg-gray-100 rounded"></div>
+    <div id="imagePreview" class="mb-4"></div>
+    
+    <script>
+        async function testUpload() {
+            const fileInput = document.getElementById('fileInput');
+            const result = document.getElementById('result');
+            const preview = document.getElementById('imagePreview');
+            
+            if (!fileInput.files[0]) {
+                result.innerHTML = 'Please select a file';
+                return;
+            }
+            
+            const formData = new FormData();
+            formData.append('image', fileInput.files[0]);
+            
+            result.innerHTML = 'Uploading...';
+            
+            try {
+                const response = await fetch('/api/upload', {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                const uploadResult = await response.json();
+                console.log('Upload result:', uploadResult);
+                
+                if (response.ok && uploadResult.url) {
+                    result.innerHTML = `
+                        <div class="text-green-600">✅ Upload successful!</div>
+                        <div>URL: ${uploadResult.url}</div>
+                        <div>Filename: ${uploadResult.filename}</div>
+                    `;
+                    preview.innerHTML = `<img src="${uploadResult.url}" alt="Uploaded" class="max-w-sm border rounded">`;
+                } else {
+                    result.innerHTML = `<div class="text-red-600">❌ Upload failed: ${uploadResult.error || 'Unknown error'}</div>`;
+                }
+            } catch (error) {
+                console.error('Upload error:', error);
+                result.innerHTML = `<div class="text-red-600">❌ Error: ${error.message}</div>`;
+            }
+        }
+    </script>
+</body>
+</html>

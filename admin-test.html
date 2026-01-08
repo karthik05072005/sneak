@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Test</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="p-8">
+    <h1 class="text-2xl font-bold mb-4">Admin Panel Test</h1>
+    
+    <div class="mb-4">
+        <button onclick="loadProducts()" class="bg-blue-500 text-white px-4 py-2 rounded">Load Products</button>
+        <button onclick="addProduct()" class="bg-green-500 text-white px-4 py-2 rounded ml-2">Add Test Product</button>
+    </div>
+    
+    <div id="productCount" class="mb-4"></div>
+    <div id="productList" class="space-y-2"></div>
+    
+    <script>
+        let products = [];
+        
+        async function loadProducts() {
+            try {
+                console.log('Loading products...');
+                const response = await fetch('/api/admin/products');
+                const productsData = await response.json();
+                products = productsData;
+                console.log('Products loaded:', productsData.length);
+                
+                document.getElementById('productCount').innerHTML = `Total Products: ${productsData.length}`;
+                document.getElementById('productList').innerHTML = productsData.slice(0, 5).map(p => `
+                    <div class="border p-2">
+                        <strong>${p.name}</strong> - ₹${p.price} - ${p.category}
+                    </div>
+                `).join('');
+            } catch (error) {
+                console.error('Error:', error);
+                document.getElementById('productCount').innerHTML = 'Error loading products';
+            }
+        }
+        
+        async function addProduct() {
+            const newProduct = {
+                name: `Test Product ${Date.now()}`,
+                category: 'watches',
+                price: Math.floor(Math.random() * 10000) + 1000,
+                stock: 50,
+                description: 'Auto generated test product',
+                image: '',
+                brand: 'Test Brand',
+                status: 'active'
+            };
+            
+            try {
+                console.log('Adding product:', newProduct);
+                const response = await fetch('/api/admin/products', {
+                    method: 'POST',
+                    headers: { 
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(newProduct)
+                });
+                
+                const result = await response.json();
+                console.log('Add result:', result);
+                
+                if (response.ok) {
+                    alert('Product added successfully!');
+                    loadProducts(); // Refresh the list
+                } else {
+                    alert('Failed to add product: ' + (result.error || 'Unknown error'));
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('Error adding product: ' + error.message);
+            }
+        }
+        
+        // Load products on page load
+        loadProducts();
+    </script>
+</body>
+</html>

@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details | Sneaker Pehno</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#E2E0C8",
+                        secondary: "#8C7C74",
+                        accent: "#D9534F",
+                        "background-light": "#F7F5F2",
+                        "background-dark": "#121212",
+                        "card-light": "#FFFFFF",
+                        "card-dark": "#1E1E1E",
+                        "header-black": "#0F0F0F",
+                    },
+                    fontFamily: {
+                        display: ["Anton", "sans-serif"],
+                        handwritten: ["Permanent Marker", "cursive"],
+                        body: ["Urbanist", "sans-serif"],
+                    },
+                    animation: {
+                        'marquee': 'marquee 25s linear infinite',
+                    },
+                    keyframes: {
+                        marquee: {
+                            '0%': { transform: 'translateX(0%)' },
+                            '100%': { transform: 'translateX(-100%)' },
+                        }
+                    }
+                },
+            },
+        };
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+    <style>
+        body {
+            font-family: 'Outfit', sans-serif;
+        }
+
+        /* Custom scrollbar for better aesthetic */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #888;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #555;
+        }
+    </style>
+</head>
+
+<body class="bg-white text-black transition-colors duration-300">
+
+    <div class="bg-[#14110F] text-white py-2 px-4 overflow-hidden border-b border-[#2A2624] relative z-[60]">
+        <div class="flex items-center justify-between">
+            <div class="flex-1 overflow-hidden relative flex">
+                <div
+                    class="whitespace-nowrap animate-marquee flex gap-8 text-[10px] font-bold tracking-[0.2em] uppercase items-center pr-8">
+                    <span>Sneaker Pehno - New Drop Now Live - Get Your Pairs Now</span>
+                    <span class="mx-2">•</span>
+                    <span>Sneaker Pehno - New Drop Now Live - Get Your Pairs Now</span>
+                    <span class="mx-2">•</span>
+                    <span>Sneaker Pehno - New Drop Now Live - Get Your Pairs Now</span>
+                </div>
+                <div
+                    class="whitespace-nowrap animate-marquee flex gap-8 text-[10px] font-bold tracking-[0.2em] uppercase items-center pr-8">
+                    <span>Sneaker Pehno - New Drop Now Live - Get Your Pairs Now</span>
+                    <span class="mx-2">•</span>
+                    <span>Sneaker Pehno - New Drop Now Live - Get Your Pairs Now</span>
+                    <span class="mx-2">•</span>
+                    <span>Sneaker Pehno - New Drop Now Live - Get Your Pairs Now</span>
+                </div>
+            </div>
+            <div class="pl-6 border-l border-[#2A2624] flex items-center justify-center">
+                <span class="material-symbols-outlined text-sm">photo_camera</span>
+            </div>
+        </div>
+    </div>
+
+    <nav class="relative w-full z-50 bg-[#14110F] text-white border-b border-[#2A2624]">
+        <div class="max-w-full mx-auto px-6 lg:px-12">
+            <!-- Main Header Top Analysis: Search - Logo - Actions -->
+            <div class="flex items-center justify-between h-44 max-w-6xl mx-auto">
+                <div class="flex-1 flex justify-start">
+                    <button class="text-white hover:text-gray-300 transition-colors">
+                        <span class="material-symbols-outlined text-2xl font-light">search</span>
+                    </button>
+                </div>
+
+                <div class="flex-shrink-0 flex items-center justify-center px-12">
+                    <div class="relative w-48 h-48 flex items-center justify-center -mb-4 z-10">
+                        <a href="../../../code.html">
+                            <img src="../../../logo.png" alt="Sneaker Pehno Logo"
+                                class="w-full h-full object-contain" />
+                        </a>
+                    </div>
+                </div>
+
+                <div class="flex-1 flex justify-end items-center gap-6">
+                    <button class="text-white hover:text-gray-300 transition-colors">
+                        <span class="material-symbols-outlined text-2xl font-light">person</span>
+                    </button>
+                    <!-- Theme Toggle Removed strictly for PDP Light Mode as requested previously, but structure matches main page -->
+                    <div class="relative cursor-pointer group">
+                        <span
+                            class="material-symbols-outlined text-white text-2xl font-light group-hover:text-gray-300 transition-colors">shopping_bag</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navigation Links -->
+            <div class="flex items-center justify-center py-6">
+                <div class="hidden md:flex space-x-8 lg:space-x-10">
+                    <a href="../../../code.html"
+                        class="text-gray-400 hover:text-white text-xs font-bold uppercase tracking-[0.15em] transition-colors">Home</a>
+                    <a href="../../sneakers/"
+                        class="text-gray-400 hover:text-white text-xs font-bold uppercase tracking-[0.15em] transition-colors">Sneakers</a>
+                    <a href="../../luxury/"
+                        class="text-gray-400 hover:text-white text-xs font-bold uppercase tracking-[0.15em] transition-colors">Luxury</a>
+                    <a href="../../sneaker_care/"
+                        class="text-gray-400 hover:text-white text-xs font-bold uppercase tracking-[0.15em] transition-colors">Sneaker
+                        Care</a>
+                    <a href="../../watches/"
+                        class="text-gray-400 hover:text-white text-xs font-bold uppercase tracking-[0.15em] transition-colors">Watches</a>
+                    <a href="../../slides/"
+                        class="text-gray-400 hover:text-white text-xs font-bold uppercase tracking-[0.15em] transition-colors">Slides</a>
+                    <a href="../../perfumes/"
+                        class="text-gray-400 hover:text-white text-xs font-bold uppercase tracking-[0.15em] transition-colors">Perfumes</a>
+                    <a href="../../bags/"
+                        class="text-gray-400 hover:text-white text-xs font-bold uppercase tracking-[0.15em] transition-colors">Bags</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="pt-10 pb-20 max-w-[1920px] mx-auto px-4 lg:px-12">
+
+        <!-- Breadcrumbs -->
+        <nav class="text-xs text-gray-500 mb-8 uppercase tracking-widest">
+            <a href="../../../code.html" class="hover:text-black">Home</a>
+            <span class="mx-2">/</span>
+            <a href="../../sneakers/" id="breadcrumb-category" class="hover:text-black">Sneakers</a>
+            <span class="mx-2">/</span>
+            <span id="breadcrumb-product" class="text-black font-bold">Product Name</span>
+        </nav>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20">
+            <!-- Left: Product Images (Grid Layout to simulate multiple angles) -->
+            <!-- For now we duplicate the main image to simulate a gallery as per request for "reference" feel -->
+            <div id="image-gallery" class="grid grid-cols-2 gap-4">
+                <!-- Images will be injected here -->
+            </div>
+
+            <!-- Right: Product Details -->
+            <div class="lg:sticky lg:top-[140px] h-fit">
+                <div class="mb-6">
+                    <div class="mb-6">
+                        <h4 id="product-category-label"
+                            class="text-xs font-bold text-gray-500 uppercase tracking-widest mb-2">Sneakers</h4>
+                        <h1 id="product-title" class="text-3xl lg:text-4xl font-extrabold uppercase mb-4 tracking-wide">
+                            AIRFORCE 1 KIDS</h1>
+                        <div class="flex items-center gap-4 text-xl">
+                            <span id="product-original-price" class="text-red-500 line-through">Rs. 4,365.00</span>
+                            <span id="product-price" class="font-bold">Rs. 1,700.00</span>
+                            <span id="product-badge"
+                                class="bg-gray-100 text-gray-800 text-xs font-bold px-2 py-1 rounded-full uppercase">Sale
+                                -61%</span>
+                        </div>
+                    </div>
+
+                    <!-- Size Selection -->
+                    <div class="mb-8">
+                        <div class="flex justify-between items-center mb-4">
+                            <span
+                                class="text-sm font-bold uppercase tracking-wider text-gray-900 dark:text-gray-100">Select
+                                Size</span>
+                            <a href="#"
+                                class="text-xs text-gray-500 underline hover:text-gray-900 dark:hover:text-white">Size
+                                Guide</a>
+                        </div>
+                        <!-- Sizes Grid: Add ID for selection logic -->
+                        <div id="size-options" class="grid grid-cols-4 gap-3">
+                            <!-- Static Fallback Sizes -->
+                            <button
+                                class="size-btn min-w-[50px] h-[50px] px-3 rounded-full border border-gray-300 hover:border-black hover:text-black flex items-center justify-center text-sm font-medium transition-all text-gray-500">4c</button>
+                            <button
+                                class="size-btn min-w-[50px] h-[50px] px-3 rounded-full border border-gray-300 hover:border-black hover:text-black flex items-center justify-center text-sm font-medium transition-all text-gray-500">5c</button>
+                            <button
+                                class="size-btn min-w-[50px] h-[50px] px-3 rounded-full border border-gray-300 hover:border-black hover:text-black flex items-center justify-center text-sm font-medium transition-all text-gray-500">6c</button>
+                            <button
+                                class="size-btn min-w-[50px] h-[50px] px-3 rounded-full border border-gray-300 hover:border-black hover:text-black flex items-center justify-center text-sm font-medium transition-all text-gray-500">7c</button>
+                        </div>
+                        <p id="size-error" class="hidden text-red-500 text-xs mt-2 font-bold uppercase">Please select a
+                            size
+                        </p>
+                    </div>
+
+                    <!-- Quantity -->
+                    <div class="mb-8">
+                        <h3 class="text-sm font-normal text-gray-500 mb-3">Quantity</h3>
+                        <div class="flex items-center border border-gray-300 w-32 h-12">
+                            <button id="decrease-quantity"
+                                class="w-10 h-full flex items-center justify-center hover:bg-gray-100 transition-colors">-</button>
+                            <input type="text" value="1" id="product-quantity"
+                                class="w-full h-full text-center bg-transparent outline-none font-bold" readonly>
+                            <button id="increase-quantity"
+                                class="w-10 h-full flex items-center justify-center hover:bg-gray-100 transition-colors">+</button>
+                        </div>
+                    </div>
+
+                    <!-- Actions -->
+                    <div class="flex flex-col gap-3 mb-12">
+                        <button
+                            class="w-full h-12 border border-black font-bold uppercase tracking-widest hover:bg-gray-50 transition-colors">Add
+                            to cart</button>
+                        <button
+                            class="w-full h-12 bg-black text-white font-bold uppercase tracking-widest hover:opacity-90 transition-opacity">Buy
+                            it now</button>
+                    </div>
+
+                    <!-- Description -->
+                    <div class="prose max-w-none text-gray-900 text-sm leading-relaxed">
+                        <p id="product-description">
+                            The Spizike takes elements of five classic Jordans, combines them and gives you one iconic
+                            sneaker. It's an homage to Spike Lee formally introducing Hollywood and hoops in a culture
+                            moment. Your little one gets a great-looking pair of kicks with some history. What more can
+                            you ask for?
+                        </p>
+                        <div
+                            class="mt-8 pt-6 border-t border-gray-200 flex items-center gap-2 text-gray-500 cursor-pointer hover:text-black transition-colors">
+                            <span class="material-symbols-outlined text-lg">share</span>
+                            <span class="uppercase text-xs font-bold tracking-widest">Share</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- You May Also Like -->
+            <section class="mt-32">
+                <h2 class="text-2xl font-bold mb-8">You may also like</h2>
+                <div id="related-products" class="grid grid-cols-2 md:grid-cols-4 gap-x-6 gap-y-12">
+                    <!-- Related products injected here -->
+                </div>
+            </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-black text-white py-12 border-t border-gray-900">
+        <div class="max-w-[1920px] mx-auto px-4 lg:px-12 text-center">
+            <p class="text-xs text-gray-500">&copy; 2026, SNEAKER PEHNO Powered by Shopify &middot; Privacy policy</p>
+        </div>
+    </footer>
+
+    <!-- Wishlist Sidebar (Fixed) -->
+    <div class="fixed top-1/2 right-0 -translate-y-1/2 z-40 hidden lg:flex flex-col gap-4">
+        <div
+            class="bg-white text-black p-3 shadow-lg rounded-l-lg cursor-pointer hover:bg-gray-100 transition-colors writing-vertical-rl transform rotate-180 font-bold text-xs tracking-widest py-6 border border-gray-200">
+            WISHLIST
+        </div>
+    </div>
+
+    <!-- Floating Wishlist Icon -->
+    <div class="fixed top-1/2 right-4 -translate-y-1/2 z-40 transform translate-x-0">
+        <button class="bg-black text-white rounded-full p-3 shadow-lg hover:scale-110 transition-transform">
+            <span class="material-symbols-outlined text-sm">favorite</span>
+            <script src="../../../assets/js/products.js"></script>
+            <script src="../../../assets/js/cart.js"></script>
+            <script>
+                // Enforce Light Mode
+                const body = document.body;
+                body.classList.remove('dark');
+
+                // Global State
+                let currentProduct = null;
+                let selectedSize = null;
+
+                document.addEventListener('DOMContentLoaded', () => {
+                    // Debug Check
+                    if (typeof allProducts === 'undefined') {
+                        console.error("Products data not loaded!");
+                        document.body.innerHTML = '<div class="h-screen flex items-center justify-center flex-col gap-4"><h1>Error loading products data.</h1><p>Please refresh the page.</p></div>';
+                        return;
+                    }
+
+                    const params = new URLSearchParams(window.location.search);
+                    let productId = params.get('id');
+
+                    // If no ID, default to the first product in the list to ensure page isn't empty
+                    if (!productId) {
+                        productId = allProducts[0].id;
+                    }
+
+                    // 1. Find Product
+                    currentProduct = allProducts.find(p => p.id == productId);
+
+                    // Fallback if ID is invalid
+                    if (!currentProduct) {
+                        console.warn(`Product ID ${productId} not found. Defaulting to first product.`);
+                        currentProduct = allProducts[0];
+                    }
+
+                    // Populate Data
+                    document.title = `${currentProduct.name} | Sneaker Pehno`;
+
+                    // Breadcrumbs dynamic update
+                    const breadcrumbCat = document.getElementById('breadcrumb-category');
+                    breadcrumbCat.textContent = currentProduct.category;
+                    // Update breadcrumb link to point to the correct category folder
+                    // Assuming category names map to folder names mostly (Sneakers -> sneakers, Sneaker Care -> sneaker_care)
+                    const catSlug = currentProduct.category.toLowerCase().replace(/ /g, '_');
+                    breadcrumbCat.href = `../../${catSlug}/`;
+
+                    document.getElementById('product-original-price').textContent = `Rs. ${product.originalPrice.toLocaleString('en-IN', { minimumFractionDigits: 2 })}`;
+                    document.getElementById('product-description').textContent = product.description || "No description available.";
+
+                    if (product.sale) {
+                        document.getElementById('product-badge').textContent = `Sale -${product.discount}%`;
+                    } else {
+                        document.getElementById('product-badge').style.display = 'none';
+                    }
+
+                    // Render Images (Simulate gallery with duplicates of main image for now)
+                    const galleryContainer = document.getElementById('image-gallery');
+                    // Fix image path for depth 3
+                    const mainImgPath = product.image.startsWith('http') ? product.image : '../' + product.image;
+
+                    // Create 4 images for the grid
+                    for (let i = 0; i < 4; i++) {
+                        galleryContainer.innerHTML += `
+                    <div class="aspect-square bg-[#F5F5F7] overflow-hidden group">
+                        <img src="${mainImgPath}" alt="${product.name} view ${i + 1}" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500 cursor-zoom-in">
+                    </div>
+                `;
+                    }
+
+                    // Render Sizes
+                    const sizeContainer = document.getElementById('size-selector');
+                    const sizes = product.sizes || ["UK 6", "UK 7", "UK 8", "UK 9", "UK 10"]; // Fallback
+
+                    sizeContainer.innerHTML = sizes.map((size, index) => `
+                <button class="min-w-[50px] h-[50px] px-3 rounded-full border border-gray-300 hover:border-black hover:text-black flex items-center justify-center text-sm font-medium transition-all ${index === 0 ? 'bg-black text-white border-black' : 'text-gray-500'}">
+                    ${size}
+                </button>
+            `).join('');
+
+                    // Related Products (exclude current)
+                    const relatedContainer = document.getElementById('related-products');
+                    const related = products.filter(p => p.category === product.category && p.id !== product.id).slice(0, 4);
+
+                    relatedContainer.innerHTML = related.map(p => {
+                        const pImg = p.image.startsWith('http') ? p.image : '../' + p.image;
+                        return `
+                <a href="?id=${p.id}" class="group block">
+                    <div class="relative aspect-square bg-[#F5F5F7] mb-3 overflow-hidden">
+                        ${p.sale ? `<span class="absolute bottom-3 left-3 bg-white text-xs font-bold px-3 py-1 rounded-full shadow-sm z-10">Sale -${p.discount}%</span>` : ''}
+                        <img src="${pImg}" alt="${p.name}" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <h3 class="text-sm font-bold text-gray-900 text-center mb-1 uppercase tracking-wide">${p.name}</h3>
+                    <div class="flex justify-center items-center gap-2 text-sm">
+                        <span class="text-red-500 line-through">Rs. ${p.originalPrice.toFixed(2)}</span>
+                        <span class="text-gray-900 font-bold">Rs. ${p.price.toFixed(2)}</span>
+                    </div>
+                </a>
+            `}).join('');
+                });
+            </script>
+</body>
+
+</html>

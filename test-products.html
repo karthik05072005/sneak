@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Products</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="p-8">
+    <h1 class="text-2xl font-bold mb-4">Product Test</h1>
+    <div id="productGrid" class="grid grid-cols-4 gap-4">
+        Loading...
+    </div>
+    
+    <script>
+        async function testProducts() {
+            try {
+                const response = await fetch('/api/products?' + new Date().getTime());
+                const products = await response.json();
+                console.log('Products loaded:', products.length);
+                
+                const grid = document.getElementById('productGrid');
+                grid.innerHTML = products.slice(0, 8).map(product => `
+                    <div class="border p-4">
+                        <h3 class="font-bold">${product.name}</h3>
+                        <p class="text-sm">₹${product.price}</p>
+                        <p class="text-xs text-gray-600">${product.category}</p>
+                    </div>
+                `).join('');
+            } catch (error) {
+                console.error('Error:', error);
+                document.getElementById('productGrid').innerHTML = 'Error loading products';
+            }
+        }
+        
+        testProducts();
+    </script>
+</body>
+</html>

@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In | Sneaker Pehno</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700;900&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        body: ["Urbanist", "sans-serif"],
+                    },
+                    colors: {
+                        primary: "#E2E0C8",
+                        secondary: "#8C7C74",
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .glass {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+        }
+
+        .glass-dark {
+            background: rgba(18, 18, 18, 0.8);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+    </style>
+</head>
+
+<body class="bg-gray-100 font-body flex items-center justify-center min-h-screen relative overflow-hidden">
+    <!-- Background Elements -->
+    <div
+        class="absolute -top-20 -left-20 w-96 h-96 bg-purple-300 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob">
+    </div>
+    <div
+        class="absolute -bottom-20 -right-20 w-96 h-96 bg-yellow-300 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob animation-delay-2000">
+    </div>
+
+    <div class="relative z-10 w-full max-w-md p-6">
+        <div class="glass rounded-2xl shadow-2xl p-8 transition-all duration-300" id="auth-container">
+            <div class="text-center mb-8">
+                <a href="../../code.html" class="inline-block mb-4">
+                    <img src="../../logo.png" alt="Logo" class="h-16 w-auto mx-auto object-contain">
+                </a>
+                <div class="flex justify-center gap-4 border-b border-gray-200 pb-2">
+                    <button id="tab-login"
+                        class="text-lg font-bold text-gray-900 border-b-2 border-gray-900 pb-2 transition-colors">Sign
+                        In</button>
+                    <button id="tab-register"
+                        class="text-lg font-medium text-gray-500 hover:text-gray-900 pb-2 transition-colors">Sign
+                        Up</button>
+                </div>
+            </div>
+
+            <!-- Login Form -->
+            <form id="login-form" class="space-y-6">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Email Address</label>
+                    <input type="email" name="email" required
+                        class="w-full px-4 py-3 rounded-lg bg-gray-50 border border-gray-200 focus:border-gray-900 focus:ring-0 transition-colors"
+                        placeholder="you@example.com">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Password</label>
+                    <input type="password" name="password" required
+                        class="w-full px-4 py-3 rounded-lg bg-gray-50 border border-gray-200 focus:border-gray-900 focus:ring-0 transition-colors"
+                        placeholder="••••••••">
+                </div>
+                <div class="flex items-center justify-between">
+                    <a href="#" class="text-xs font-medium text-gray-600 hover:text-gray-900">Forgot password?</a>
+                </div>
+                <button type="submit"
+                    class="w-full bg-gray-900 text-white font-bold py-3 rounded-lg hover:bg-black transition-transform transform hover:scale-[1.02]">
+                    Sign In
+                </button>
+            </form>
+
+            <!-- Register Form (Hidden) -->
+            <form id="register-form" class="space-y-4 hidden">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Full Name</label>
+                    <input type="text" name="name" required
+                        class="w-full px-4 py-3 rounded-lg bg-gray-50 border border-gray-200 focus:border-gray-900 focus:ring-0 transition-colors"
+                        placeholder="John Doe">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Email Address</label>
+                    <input type="email" name="email" required
+                        class="w-full px-4 py-3 rounded-lg bg-gray-50 border border-gray-200 focus:border-gray-900 focus:ring-0 transition-colors"
+                        placeholder="you@example.com">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Phone Number</label>
+                    <input type="tel" name="phone" required
+                        class="w-full px-4 py-3 rounded-lg bg-gray-50 border border-gray-200 focus:border-gray-900 focus:ring-0 transition-colors"
+                        placeholder="+91 98765 43210">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Password</label>
+                    <input type="password" name="password" required
+                        class="w-full px-4 py-3 rounded-lg bg-gray-50 border border-gray-200 focus:border-gray-900 focus:ring-0 transition-colors"
+                        placeholder="••••••••">
+                </div>
+                <button type="submit"
+                    class="w-full bg-gray-900 text-white font-bold py-3 rounded-lg hover:bg-black transition-transform transform hover:scale-[1.02]">
+                    Create Account
+                </button>
+            </form>
+
+            <div id="message" class="mt-4 text-center text-sm font-medium hidden"></div>
+
+        </div>
+    </div>
+
+    <script>
+        const tabLogin = document.getElementById('tab-login');
+        const tabRegister = document.getElementById('tab-register');
+        const loginForm = document.getElementById('login-form');
+        const registerForm = document.getElementById('register-form');
+        const messageDiv = document.getElementById('message');
+
+        function showMessage(msg, type) {
+            messageDiv.textContent = msg;
+            messageDiv.className = `mt-4 text-center text-sm font-medium ${type === 'error' ? 'text-red-600' : 'text-green-600'}`;
+            messageDiv.classList.remove('hidden');
+        }
+
+        tabLogin.addEventListener('click', () => {
+            tabLogin.classList.add('border-b-2', 'border-gray-900', 'text-gray-900', 'font-bold');
+            tabLogin.classList.remove('text-gray-500', 'font-medium');
+            tabRegister.classList.remove('border-b-2', 'border-gray-900', 'text-gray-900', 'font-bold');
+            tabRegister.classList.add('text-gray-500', 'font-medium');
+
+            loginForm.classList.remove('hidden');
+            registerForm.classList.add('hidden');
+            messageDiv.classList.add('hidden');
+        });
+
+        tabRegister.addEventListener('click', () => {
+            tabRegister.classList.add('border-b-2', 'border-gray-900', 'text-gray-900', 'font-bold');
+            tabRegister.classList.remove('text-gray-500', 'font-medium');
+            tabLogin.classList.remove('border-b-2', 'border-gray-900', 'text-gray-900', 'font-bold');
+            tabLogin.classList.add('text-gray-500', 'font-medium');
+
+            registerForm.classList.remove('hidden');
+            loginForm.classList.add('hidden');
+            messageDiv.classList.add('hidden');
+        });
+
+        // API Calls
+        async function apiCall(endpoint, data) {
+            try {
+                const response = await fetch(endpoint, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+
+                // Check if response is actually JSON (handles the "Unexpected token <" error)
+                const contentType = response.headers.get("content-type");
+                let result;
+                if (contentType && contentType.includes("application/json")) {
+                    result = await response.json();
+                } else {
+                    // This usually means the wrong server is running (static server returning 404 HTML)
+                    throw new Error("Connection Error: Server returned HTML. Please ensure ONLY 'server.py' is running.");
+                }
+
+                if (!response.ok) {
+                    const error = new Error(result.error || 'Something went wrong');
+                    error.status = response.status;
+                    throw error;
+                }
+                return result;
+            } catch (error) {
+                throw error;
+            }
+        }
+
+        registerForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+            const data = Object.fromEntries(formData.entries());
+
+            try {
+                const result = await apiCall('http://localhost:8080/api/register', data);
+                showMessage('Registration successful! Please sign in.', 'success');
+                // Switch to login tab automatically
+                setTimeout(() => tabLogin.click(), 1500);
+            } catch (error) {
+                showMessage(error.message, 'error');
+            }
+        });
+
+        loginForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+            const data = Object.fromEntries(formData.entries());
+
+            try {
+                const result = await apiCall('http://localhost:8080/api/login', data);
+                showMessage('Login successful! Redirecting...', 'success');
+                // Store user and redirect
+                localStorage.setItem('user', JSON.stringify(result.user));
+                setTimeout(() => {
+                    // Go back two levels to root (since we are in pages/auth/)
+                    window.location.href = '../../code.html';
+                }, 1000);
+            } catch (error) {
+                if (error.status === 404) {
+                    // User Not Found logic
+                    showMessage('Account not found. Redirecting to Sign Up...', 'error');
+                    setTimeout(() => {
+                        tabRegister.click();
+                        // Pre-fill email in register form
+                        const emailInput = registerForm.querySelector('input[name="email"]');
+                        if (emailInput) emailInput.value = data.email;
+                    }, 1500);
+                } else {
+                    showMessage(error.message, 'error');
+                }
+            }
+        });
+    </script>
+</body>
+
+</html>

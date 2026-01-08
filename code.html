@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Sneaker Pehno | Urban Footwear</title>
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Permanent+Marker&amp;family=Urbanist:ital,wght@0,300;0,400;0,600;0,700;0,900;1,400&amp;display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.4.0/model-viewer.min.js"></script>
+    <script src="https://unpkg.com/scrollreveal"></script>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#E2E0C8",
+                        secondary: "#8C7C74",
+                        accent: "#D9534F",
+                        "background-light": "#F7F5F2",
+                        "background-dark": "#121212",
+                        "card-light": "#FFFFFF",
+                        "card-dark": "#1E1E1E",
+                        "header-black": "#0F0F0F",
+                    },
+                    fontFamily: {
+                        display: ["Anton", "sans-serif"],
+                        handwritten: ["Permanent Marker", "cursive"],
+                        body: ["Urbanist", "sans-serif"],
+                    },
+                    borderRadius: {
+                        DEFAULT: "0.5rem",
+                        'xl': '1rem',
+                        '2xl': '1.5rem',
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'marquee': 'marquee 25s linear infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        },
+                        marquee: {
+                            '0%': { transform: 'translateX(0%)' },
+                            '100%': { transform: 'translateX(-100%)' },
+                        }
+                    }
+                },
+            },
+        };
+    </script>
+    <style>
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #121212;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #8C7C74;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #E2E0C8;
+        }
+
+        .text-outline {
+            -webkit-text-stroke: 1px #E2E0C8;
+            color: transparent;
+        }
+
+        .text-outline-dark {
+            -webkit-text-stroke: 1px #121212;
+            color: transparent;
+        }
+    </style>
+</head>
+
+<body
+    class="bg-background-light dark:bg-background-dark text-gray-900 dark:text-gray-100 font-body transition-colors duration-300">
+    <div class="bg-[#14110F] text-white py-2 px-4 overflow-hidden border-b border-[#2A2624] relative z-[60]">
+        <div class="flex items-center justify-between">
+            <div class="flex-1 overflow-hidden relative flex">
+                <div
+                    class="whitespace-nowrap animate-marquee flex gap-8 text-[10px] font-bold tracking-[0.2em] uppercase items-center pr-8">
+                    <span>Sneaker Pehno - New Drop Now Live - Get Your Pairs Now</span>
+                    <span class="mx-2">•</span>
+                    <span>Sneaker Pehno - New Drop Now Live - Get Your Pairs Now</span>
+                    <span class="mx-2">•</span>
+                    <span>Sneaker Pehno - New Drop Now Live - Get Your Pairs Now</span>
+                </div>
+                <div
+                    class="whitespace-nowrap animate-marquee flex gap-8 text-[10px] font-bold tracking-[0.2em] uppercase items-center pr-8">
+                    <span>Sneaker Pehno - New Drop Now Live - Get Your Pairs Now</span>
+                    <span class="mx-2">•</span>
+                    <span>Sneaker Pehno - New Drop Now Live - Get Your Pairs Now</span>
+                    <span class="mx-2">•</span>
+                    <span>Sneaker Pehno - New Drop Now Live - Get Your Pairs Now</span>
+                </div>
+            </div>
+            <div class="pl-6 border-l border-[#2A2624] flex items-center justify-center">
+                <span class="material-symbols-outlined text-sm">photo_camera</span>
+            </div>
+        </div>
+    </div>
+
+    <nav class="relative w-full z-50 bg-[#14110F] text-white border-b border-[#2A2624]">
+        <div class="max-w-full mx-auto px-6 lg:px-12">
+            <!-- Main Header Top Analysis: Search - Logo - Actions -->
+            <!-- Added max-w-6xl mx-auto to bring icons closer to center, increased height to h-44 for "lengthy" look -->
+            <div class="flex items-center justify-between h-44 max-w-6xl mx-auto">
+                <div class="flex-1 flex justify-start items-center relative z-50">
+                    <div class="flex items-center">
+                        <button id="search-toggle"
+                            class="text-white hover:text-gray-300 transition-colors focus:outline-none z-20 relative">
+                            <span class="material-symbols-outlined text-2xl font-light">search</span>
+                        </button>
+                        <div id="search-container"
+                            class="absolute left-0 pl-10 h-10 flex items-center transition-all duration-500 ease-out origin-left w-0 opacity-0 overflow-hidden">
+                            <input id="search-input" type="text"
+                                class="w-[250px] bg-[#1a1a1a] text-white border border-[#333] backdrop-blur-md px-4 py-2 rounded-full text-sm placeholder-gray-500 focus:outline-none focus:border-white/40 focus:bg-[#222] transition-colors shadow-2xl"
+                                placeholder="Search products..." autocomplete="off" />
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex-shrink-0 flex items-center justify-center px-12">
+                    <div class="relative w-48 h-48 flex items-center justify-center -mb-4 z-10">
+                        <img src="logo.png" alt="Sneaker Pehno Logo" class="w-full h-full object-contain" />
+                    </div>
+                </div>
+
+                <div class="flex-1 flex justify-end items-center gap-6">
+                    <button id="profile-btn" class="text-white hover:text-gray-300 transition-colors relative group">
+                        <span class="material-symbols-outlined text-2xl font-light" id="profile-icon">person</span>
+                        <!-- Tooltip/Dropdown for Logged In User -->
+                        <div id="profile-dropdown"
+                            class="absolute right-0 top-full mt-2 w-48 bg-white text-gray-900 rounded-lg shadow-xl py-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50">
+                            <div class="px-4 py-2 border-b border-gray-100">
+                                <p class="text-xs text-gray-500">Welcome,</p>
+                                <p class="font-bold truncate" id="user-name">Guest</p>
+                            </div>
+                            <a href="#" id="action-login" class="block px-4 py-2 text-sm hover:bg-gray-50">Sign In /
+                                Sign Up</a>
+                            <a href="#" id="action-logout"
+                                class="block px-4 py-2 text-sm text-red-600 hover:bg-gray-50 hidden">Logout</a>
+                        </div>
+                    </button>
+                    <!-- Day/Night Toggle Button -->
+                    <button id="theme-toggle" class="text-white hover:text-gray-300 transition-colors"
+                        aria-label="Toggle Dark Mode">
+                        <span class="material-symbols-outlined text-2xl font-light" id="theme-icon">light_mode</span>
+                    </button>
+                    <!-- Cart Button -->
+                    <a href="pages/cart/" class="text-white hover:text-gray-300 transition-colors relative">
+                        <span class="material-symbols-outlined text-2xl font-light">shopping_bag</span>
+                        <span id="cart-count"
+                            class="absolute -top-1 -right-1 bg-white text-black text-[10px] font-bold h-4 w-4 flex items-center justify-center rounded-full hidden">0</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Navigation Links -->
+            <div class="flex items-center justify-center py-6">
+                <div class="hidden md:flex space-x-8 lg:space-x-10">
+                    <a href="#"
+                        class="text-white text-xs font-bold uppercase tracking-[0.15em] border-b border-white pb-1 transition-colors">Home</a>
+                    <a href="pages/sneakers/"
+                        class="text-gray-400 hover:text-white text-xs font-bold uppercase tracking-[0.15em] transition-colors">Sneakers</a>
+                    <a href="pages/luxury/"
+                        class="text-gray-400 hover:text-white text-xs font-bold uppercase tracking-[0.15em] transition-colors">Luxury</a>
+                    <a href="pages/sneaker_care/"
+                        class="text-gray-400 hover:text-white text-xs font-bold uppercase tracking-[0.15em] transition-colors">Sneaker
+                        Care</a>
+                    <a href="pages/watches/"
+                        class="text-gray-400 hover:text-white text-xs font-bold uppercase tracking-[0.15em] transition-colors">Watches</a>
+                    <a href="pages/slides/"
+                        class="text-gray-400 hover:text-white text-xs font-bold uppercase tracking-[0.15em] transition-colors">Slides</a>
+                    <a href="pages/perfumes/"
+                        class="text-gray-400 hover:text-white text-xs font-bold uppercase tracking-[0.15em] transition-colors">Perfumes</a>
+                    <a href="pages/bags/"
+                        class="text-gray-400 hover:text-white text-xs font-bold uppercase tracking-[0.15em] transition-colors">Bags</a>
+                </div>
+                <div class="flex md:hidden w-full justify-center">
+                    <button type="button"
+                        class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-white focus:outline-none">
+                        <span class="material-symbols-outlined">menu</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Wishlist Tab -->
+    <div class="fixed right-0 top-1/2 -translate-y-1/2 z-40 hidden md:block">
+        <div
+            class="bg-white rounded-l-lg shadow-lg py-3 px-1.5 flex flex-col items-center gap-2 cursor-pointer hover:bg-gray-50 transition-colors border-y border-l border-gray-200">
+            <span
+                class="writing-mode-vertical text-[10px] font-bold tracking-widest uppercase transform rotate-180 text-black"
+                style="writing-mode: vertical-rl;">Wishlist</span>
+            <div class="w-6 h-6 rounded-full bg-black flex items-center justify-center mt-1">
+                <span class="material-symbols-outlined text-[14px] text-red-600 fill-current">favorite</span>
+            </div>
+        </div>
+    </div>
+    <!-- 3D Hero Section -->
+    <section class="relative h-[750px] w-full overflow-hidden flex items-center justify-center bg-sky-300">
+        <!-- 3D Model Viewer with Skybox -->
+        <div class="relative z-10 w-full h-full flex items-center justify-center">
+            <model-viewer id="logo-viewer" src="assets/main_page/logo 3d model.glb" alt="Sneaker Pehno 3D Logo"
+                skybox-image="assets/main_page/bluesky_360.jpg" environment-image="assets/main_page/bluesky_360.jpg"
+                camera-orbit="170deg 75deg 105%" field-of-view="30deg" auto-rotate rotation-per-second="20deg"
+                camera-controls shadow-intensity="1" disable-zoom class="w-full h-full"
+                style="background-color: transparent;">
+            </model-viewer>
+        </div>
+    </section>
+
+    <!-- Hero Section (Authentic Sneakers) -->
+    <section class="relative h-[800px] flex items-center justify-center overflow-hidden bg-gray-900">
+        <!-- Background Image with Overlay -->
+        <div class="absolute inset-0 z-0">
+            <img src="assets/main_page/hero_enhanced_portrait.png" alt="Sneaker Collection Wall"
+                class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-black/40"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full z-10 relative text-center">
+            <div class="space-y-8">
+                <h1
+                    class="text-5xl md:text-7xl lg:text-8xl font-display uppercase leading-none tracking-tight text-white drop-shadow-xl">
+                    Authentic sneakers.<br />
+                    Refined prices
+                </h1>
+
+                <div class="flex justify-center pt-4">
+                    <a class="border-2 border-white text-white hover:bg-white hover:text-gray-900 px-10 py-4 rounded-full font-bold uppercase tracking-wider transition-all transform hover:scale-105"
+                        href="pages/sneakers/">
+                        Shop all
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 bg-white dark:bg-background-dark border-b border-gray-200 dark:border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <p class="text-center text-gray-400 dark:text-gray-600 text-sm font-bold uppercase tracking-widest mb-8">
+                Trusted by Sneakerheads❤️</p>
+            <div
+                class="flex flex-wrap justify-center gap-12 md:gap-24 opacity-60 grayscale hover:grayscale-0 transition-all duration-500">
+                <span class="font-display text-3xl text-gray-800 dark:text-gray-300">NIKE</span>
+                <span class="font-display text-3xl text-gray-800 dark:text-gray-300">ADIDAS</span>
+                <span class="font-display text-3xl text-gray-800 dark:text-gray-300">PUMA</span>
+                <span class="font-display text-3xl text-gray-800 dark:text-gray-300">NEW BALANCE</span>
+                <span class="font-display text-3xl text-gray-800 dark:text-gray-300">JORDAN</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Perfect Pair Section -->
+    <section class="h-[400px] flex items-center bg-[#FDF5E6] border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+            <div class="flex flex-col md:flex-row items-center gap-8">
+                <!-- Text Left -->
+                <div class="flex-1 space-y-5 text-center md:text-left">
+                    <div class="flex items-center justify-center md:justify-start gap-4">
+                        <span class="material-symbols-outlined text-[42px] text-yellow-500 fill-current">star</span>
+                        <h2 class="text-4xl md:text-5xl font-bold text-gray-900 lowercase tracking-tight">
+                            your perfect pair awaits</h2>
+                    </div>
+                    <p class="text-gray-600 text-lg leading-relaxed max-w-xl mx-auto md:mx-0">
+                        From comfort to style, find sneakers that fit your lifestyle and your budget. Explore
+                        curated
+                        designs crafted for daily movement, standout aesthetics, and long-lasting comfort, giving
+                        you
+                        the perfect blend of quality and value.
+                    </p>
+                    <div class="pt-3">
+                        <a href="pages/sneakers/"
+                            class="inline-block bg-[#111111] text-white px-8 py-4 text-sm font-bold uppercase tracking-[0.2em] hover:bg-gray-800 transition-colors">
+                            Shop Now
+                        </a>
+                    </div>
+                </div>
+                <!-- Image Right -->
+                <div class="flex-1 flex justify-center md:justify-end">
+                    <div class="relative overflow-hidden bg-gray-100 rounded-lg h-[350px] w-[350px]">
+                        <img src="assets/main_page/perfect_pair_image.jpg" alt="Pile of sneaker boxes"
+                            class="object-cover w-full h-full hover:scale-105 transition-transform duration-700" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Masked Text Banner Section -->
+    <section
+        class="bg-black h-[300px] overflow-hidden relative flex items-center justify-center border-t border-gray-900">
+        <h2 class="whitespace-nowrap text-[12vw] md:text-[13vw] font-black uppercase leading-none tracking-tighter text-transparent bg-clip-text bg-cover bg-center select-none"
+            style="background-image: url('https://images.unsplash.com/photo-1552346154-21d32810aba3?q=80&w=2000&auto=format&fit=crop'); -webkit-background-clip: text; background-clip: text;">
+            Sneaker Pehno
+        </h2>
+    </section>
+
+    <!-- Product Feature Sections (Zigzag Layout) -->
+
+    <!-- Section 1: Nike Dunks & Jordans (Image Left) -->
+    <section class="py-20 bg-white border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-24 items-center">
+                <div
+                    class="relative aspect-square md:aspect-[4/3] overflow-hidden rounded-sm bg-gray-100 order-1 group">
+                    <img src="assets/main_page/nike_feature.png" alt="Nike Dunks and Jordans"
+                        class="object-cover w-full h-full transition-transform duration-700 hover:scale-105" />
+                    <img src="assets/main_page/nike_showcase.jpg" alt="Nike Dunks Showcase"
+                        class="absolute inset-0 object-cover w-full h-full opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                </div>
+                <div class="space-y-6 order-2">
+                    <h2 class="text-3xl md:text-4xl font-black uppercase text-gray-900 tracking-widest leading-none">
+                        Nike Dunks and<br />Jordans
+                    </h2>
+                    <p class="text-gray-600 text-sm leading-relaxed">
+                        Nike Dunks and Jordan bring classic court style to the streets with bold colour blocking,
+                        premium leather, and everyday comfort. A timeless icon loved by skaters, collectors, and
+                        trend-setters effortless style in every step.
+                    </p>
+                    <div class="pt-2">
+                        <a href="pages/search/?q=jordan"
+                            class="inline-block border border-gray-900 text-gray-900 px-8 py-3 text-xs font-bold uppercase tracking-[0.2em] hover:bg-gray-900 hover:text-white transition-colors">
+                            Explore
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 2: Adidas Samba (Image Right) -->
+    <section class="py-20 bg-white border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-24 items-center">
+                <div class="space-y-6 order-2 md:order-1">
+                    <h2 class="text-5xl md:text-6xl font-black uppercase text-gray-900 tracking-widest leading-none">
+                        Adidas Samba
+                    </h2>
+                    <p class="text-gray-600 text-lg leading-relaxed">
+                        The Adidas Samba blends vintage football roots with everyday sophistication. With its sleek
+                        leather upper, premium suede overlays, and signature gum sole, the Samba delivers a clean,
+                        versatile look that works with any fit. A true wardrobe essential.
+                    </p>
+                    <div class="pt-2">
+                        <a href="pages/search/?q=samba"
+                            class="inline-block border border-gray-900 text-gray-900 px-8 py-3 text-xs font-bold uppercase tracking-[0.2em] hover:bg-gray-900 hover:text-white transition-colors">
+                            Explore
+                        </a>
+                    </div>
+                </div>
+                <div
+                    class="relative aspect-square md:aspect-[4/3] overflow-hidden rounded-sm bg-gray-100 order-1 md:order-2 group">
+                    <img src="assets/main_page/adidas_feature.png" alt="Adidas Samba"
+                        class="object-cover w-full h-full transition-transform duration-700 group-hover:opacity-0" />
+                    <img src="assets/adidas_samba_hover.png" alt="Adidas Samba Showcase"
+                        class="absolute inset-0 object-cover w-full h-full opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 3: Onitsuka Tiger Mexico 66 (Image Left) -->
+    <section class="py-20 bg-white border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-24 items-center">
+                <div
+                    class="relative aspect-square md:aspect-[4/3] overflow-hidden rounded-sm bg-gray-100 order-1 group">
+                    <img src="assets/main_page/onitsuka_feature.png" alt="Onitsuka Tiger Mexico 66"
+                        class="object-cover w-full h-full transition-transform duration-700 hover:scale-105" />
+                    <img src="assets/main_page/onitsuka_showcase.jpg" alt="Onitsuka Tiger Showcase"
+                        class="absolute inset-0 object-cover w-full h-full opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                </div>
+                <div class="space-y-6 order-2">
+                    <h2 class="text-5xl md:text-6xl font-black uppercase text-gray-900 tracking-widest leading-none">
+                        Onitsuka Tiger<br />Mexico 66
+                    </h2>
+                    <p class="text-gray-600 text-lg leading-relaxed">
+                        Step into iconic style with the Onitsuka Tiger Mexico 66 "Kill Bill". Featuring the
+                        legendary
+                        yellow-and-black colorway worn in Kill Bill, these classics deliver comfort, attitude, and
+                        timeless streetwear energy. A must-have for sneaker lovers and collectors.
+                    </p>
+                    <div class="pt-2">
+                        <a href="pages/search/?q=onitsuka"
+                            class="inline-block border border-gray-900 text-gray-900 px-8 py-3 text-xs font-bold uppercase tracking-[0.2em] hover:bg-gray-900 hover:text-white transition-colors">
+                            Explore
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 4: Puma Speedcat (Image Right) -->
+    <section class="py-20 bg-white border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-24 items-center">
+                <div class="space-y-6 order-2 md:order-1">
+                    <h2 class="text-5xl md:text-6xl font-black uppercase text-gray-900 tracking-widest leading-none">
+                        Puma Speedcat
+                    </h2>
+                    <p class="text-gray-600 text-lg leading-relaxed">
+                        Inspired by classic motorsport culture, the Puma Speedcat delivers a sharp, minimalist look
+                        with
+                        its slim shape, soft suede, and precision details. Designed for agility and everyday
+                        comfort,
+                        it’s the perfect blend of sporty and sophisticated style.
+                    </p>
+                    <div class="pt-2">
+                        <a href="pages/search/?q=puma"
+                            class="inline-block border border-gray-900 text-gray-900 px-8 py-3 text-xs font-bold uppercase tracking-[0.2em] hover:bg-gray-900 hover:text-white transition-colors">
+                            Explore
+                        </a>
+                    </div>
+                </div>
+                <div
+                    class="relative aspect-square md:aspect-[4/3] overflow-hidden rounded-sm bg-gray-100 order-1 md:order-2 group">
+                    <img src="assets/main_page/puma_feature.png" alt="Puma Speedcat"
+                        class="object-cover w-full h-full transition-transform duration-700 group-hover:opacity-0" />
+                    <img src="assets/puma_speedcat_hover.png" alt="Puma Speedcat Showcase"
+                        class="absolute inset-0 object-cover w-full h-full opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-white" id="shop">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold text-gray-900 mb-8">Featured products</h2>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
+                <!-- Products will be dynamically loaded here by products.js -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Full Screen Video Section -->
+    <section class="relative h-[750px] w-full bg-black flex items-center justify-center">
+        <video autoplay loop muted playsinline class="w-full h-full object-contain">
+            <source src="assets/main_page/sneaker pehno video.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+    </section>
+
+    <!-- Marquee Loop Text -->
+    <div class="bg-[#F5F5F7] overflow-hidden py-4 border-y border-gray-900 border-t-0">
+        <div class="relative flex overflow-x-hidden group">
+            <div class="animate-marquee whitespace-nowrap flex items-center space-x-12">
+                <span class="text-3xl font-black uppercase text-gray-900 tracking-wider">Sneaker Pehno • Authentic
+                    • Verified •</span>
+                <span class="text-3xl font-black uppercase text-gray-900 tracking-wider">Sneaker Pehno • Authentic
+                    • Verified •</span>
+                <span class="text-3xl font-black uppercase text-gray-900 tracking-wider">Sneaker Pehno • Authentic
+                    • Verified •</span>
+                <span class="text-3xl font-black uppercase text-gray-900 tracking-wider">Sneaker Pehno • Authentic
+                    • Verified •</span>
+            </div>
+            <div class="animate-marquee whitespace-nowrap flex items-center space-x-12 absolute top-0 left-0">
+                <span class="text-3xl font-black uppercase text-gray-900 tracking-wider">Sneaker Pehno • Authentic
+                    • Verified •</span>
+                <span class="text-3xl font-black uppercase text-gray-900 tracking-wider">Sneaker Pehno • Authentic
+                    • Verified •</span>
+                <span class="text-3xl font-black uppercase text-gray-900 tracking-wider">Sneaker Pehno • Authentic
+                    • Verified •</span>
+                <span class="text-3xl font-black uppercase text-gray-900 tracking-wider">Sneaker Pehno • Authentic
+                    • Verified •</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Why Us Full Screen Image Section -->
+    <section class="relative w-full bg-black flex items-center justify-center border-t border-gray-900">
+        <img src="assets/main_page/why_us_fullscreen.png" alt="Why Our Sneakers Don't Break the Bank"
+            class="w-full h-auto" />
+    </section>
+
+    <!-- Marquee Loop Text 2 -->
+    <div class="bg-[#F5F5F7] overflow-hidden py-4 border-y border-gray-900">
+        <div class="relative flex overflow-x-hidden group">
+            <div class="animate-marquee whitespace-nowrap flex items-center space-x-12 pr-12">
+                <span class="text-3xl font-black uppercase text-gray-900 tracking-wider">Sneaker Pehno • Authentic
+                    • Verified •</span>
+                <span class="text-3xl font-black uppercase text-gray-900 tracking-wider">Sneaker Pehno • Authentic
+                    • Verified •</span>
+                <span class="text-3xl font-black uppercase text-gray-900 tracking-wider">Sneaker Pehno • Authentic
+                    • Verified •</span>
+                <span class="text-3xl font-black uppercase text-gray-900 tracking-wider">Sneaker Pehno • Authentic
+                    • Verified •</span>
+            </div>
+            <div class="animate-marquee whitespace-nowrap flex items-center space-x-12 pr-12">
+                <span class="text-3xl font-black uppercase text-gray-900 tracking-wider">Sneaker Pehno • Authentic
+                    • Verified •</span>
+                <span class="text-3xl font-black uppercase text-gray-900 tracking-wider">Sneaker Pehno • Authentic
+                    • Verified •</span>
+                <span class="text-3xl font-black uppercase text-gray-900 tracking-wider">Sneaker Pehno • Authentic
+                    • Verified •</span>
+                <span class="text-3xl font-black uppercase text-gray-900 tracking-wider">Sneaker Pehno • Authentic
+                    • Verified •</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- FAQ Section -->
+    <section class="py-24 bg-[#FDFBF7] border-b border-gray-100 relative overflow-hidden">
+        <!-- Background Logo Watermark -->
+        <div class="absolute inset-0 z-0 flex items-center justify-center opacity-[0.03] pointer-events-none">
+            <img src="logo1.PNG" class="w-[80%] md:w-[60%] object-contain" alt="" />
+        </div>
+
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <h2 class="text-4xl md:text-5xl font-black uppercase text-center text-gray-900 mb-16">
+                Frequently Asked Questions
+            </h2>
+            <div class="space-y-4">
+                <!-- FAQ Item 1 -->
+                <details class="group border-b border-gray-200 pb-4">
+                    <summary
+                        class="flex justify-between items-center cursor-pointer list-none py-4 text-xl font-bold text-gray-900 uppercase tracking-wide">
+                        <span>Do you sell original sneakers?</span>
+                        <span class="transition group-open:rotate-180">
+                            <span class="material-symbols-outlined">expand_more</span>
+                        </span>
+                    </summary>
+                    <div class="text-gray-600 mt-2 leading-relaxed">
+                        Yes, absolutely. We sell <strong class="text-gray-900">100% authentic</strong> sneakers. Every
+                        pair goes through a rigorous quality check and comes with <strong class="text-gray-900">Poizon
+                            Verification</strong> (including the official tag and certificate) so you can shop with
+                        complete confidence.
+                    </div>
+                </details>
+
+                <!-- FAQ Item 2 -->
+                <details class="group border-b border-gray-200 pb-4">
+                    <summary
+                        class="flex justify-between items-center cursor-pointer list-none py-4 text-xl font-bold text-gray-900 uppercase tracking-wide">
+                        <span>How long will it take to receive my order?</span>
+                        <span class="transition group-open:rotate-180">
+                            <span class="material-symbols-outlined">expand_more</span>
+                        </span>
+                    </summary>
+                    <div class="text-gray-600 mt-2 leading-relaxed">
+                        Standard shipping takes <strong class="text-gray-900">3–6 days</strong> for major cities. For
+                        hilly or remote regions, please allow <strong class="text-gray-900">7–10 days</strong> for
+                        delivery.
+                    </div>
+                </details>
+
+                <!-- FAQ Item 3 -->
+                <details class="group border-b border-gray-200 pb-4">
+                    <summary
+                        class="flex justify-between items-center cursor-pointer list-none py-4 text-xl font-bold text-gray-900 uppercase tracking-wide">
+                        <span>Which courier service do you use?</span>
+                        <span class="transition group-open:rotate-180">
+                            <span class="material-symbols-outlined">expand_more</span>
+                        </span>
+                    </summary>
+                    <div class="text-gray-600 mt-2 leading-relaxed">
+                        We use <strong class="text-gray-900">Shree Tirupati Courier</strong> and <strong
+                            class="text-gray-900">India Post</strong> to provide reliable service across India. You will
+                        receive tracking details as soon as your order is confirmed.
+                    </div>
+                </details>
+
+                <!-- FAQ Item 4 -->
+                <details class="group border-b border-gray-200 pb-4">
+                    <summary
+                        class="flex justify-between items-center cursor-pointer list-none py-4 text-xl font-bold text-gray-900 uppercase tracking-wide">
+                        <span>What should I do if I receive a damaged or wrong product?</span>
+                        <span class="transition group-open:rotate-180">
+                            <span class="material-symbols-outlined">expand_more</span>
+                        </span>
+                    </summary>
+                    <div class="text-gray-600 mt-2 leading-relaxed">
+                        Please make an <strong class="text-gray-900">unboxing video</strong> when you open your package.
+                        If the product is damaged or incorrect, send the video to our support team within 24 hours of
+                        delivery.
+                    </div>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- Marquee Loop Text 3 -->
+    <!-- Marquee Loop Text 3 -->
+    <div class="bg-[#F5F5F7] overflow-hidden py-4 border-y border-gray-900">
+        <div class="relative flex overflow-x-hidden group">
+            <div class="animate-marquee whitespace-nowrap flex items-center space-x-12 pr-12">
+                <span class="text-3xl font-black uppercase text-gray-900 tracking-wider">Sneaker Pehno • Authentic •
+                    Verified •</span>
+                <span class="text-3xl font-black uppercase text-gray-900 tracking-wider">Sneaker Pehno • Authentic •
+                    Verified •</span>
+                <span class="text-3xl font-black uppercase text-gray-900 tracking-wider">Sneaker Pehno • Authentic •
+                    Verified •</span>
+                <span class="text-3xl font-black uppercase text-gray-900 tracking-wider">Sneaker Pehno • Authentic •
+                    Verified •</span>
+            </div>
+            <div class="animate-marquee whitespace-nowrap flex items-center space-x-12 pr-12">
+                <span class="text-3xl font-black uppercase text-gray-900 tracking-wider">Sneaker Pehno • Authentic •
+                    Verified •</span>
+                <span class="text-3xl font-black uppercase text-gray-900 tracking-wider">Sneaker Pehno • Authentic •
+                    Verified •</span>
+                <span class="text-3xl font-black uppercase text-gray-900 tracking-wider">Sneaker Pehno • Authentic •
+                    Verified •</span>
+                <span class="text-3xl font-black uppercase text-gray-900 tracking-wider">Sneaker Pehno • Authentic •
+                    Verified •</span>
+            </div>
+        </div>
+    </div>
+
+
+
+    <section class="py-24 bg-[#FDFBF7] relative overflow-hidden">
+        <!-- Background Logo Watermark -->
+        <div class="absolute inset-0 z-0 flex items-center justify-center opacity-[0.03] pointer-events-none">
+            <img src="logo1.PNG" class="w-[80%] md:w-[60%] object-contain" alt="" />
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="flex flex-col items-center justify-center">
+                <div class="w-full max-w-2xl text-center">
+                    <h2 class="text-4xl md:text-5xl font-black uppercase text-gray-900 mb-6">
+                        Get in <span
+                            class="text-transparent bg-clip-text bg-gradient-to-r from-gray-900 to-gray-600">Touch</span>
+                    </h2>
+                    <p class="text-gray-600 mb-10 text-lg">
+                        Have questions about your order, sizing, or just want to talk sneakers? Drop us a message below
+                        and we'll get back to you.
+                    </p>
+                    <form class="flex flex-col gap-5">
+                        <input
+                            class="w-full px-6 py-4 rounded-xl bg-white border border-gray-200 text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-gray-900 focus:border-transparent transition-all shadow-sm"
+                            placeholder="Your Name" type="text" />
+                        <input
+                            class="w-full px-6 py-4 rounded-xl bg-white border border-gray-200 text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-gray-900 focus:border-transparent transition-all shadow-sm"
+                            placeholder="Your Email *" type="email" required />
+                        <input
+                            class="w-full px-6 py-4 rounded-xl bg-white border border-gray-200 text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-gray-900 focus:border-transparent transition-all shadow-sm"
+                            placeholder="Phone Number" type="tel" />
+                        <textarea
+                            class="w-full px-6 py-4 rounded-xl bg-white border border-gray-200 text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-gray-900 focus:border-transparent transition-all shadow-sm h-32 resize-none"
+                            placeholder="Your Message..." rows="4"></textarea>
+                        <button
+                            class="w-full md:w-auto px-10 py-4 rounded-full bg-gray-900 text-white font-bold uppercase tracking-wider hover:bg-gray-800 transition-all transform hover:scale-105 shadow-lg mx-auto"
+                            type="button">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Influencer Stories Section -->
+    <section class="py-24 bg-white border-t border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-4xl md:text-5xl font-black uppercase text-center text-gray-900 mb-16">
+                As Seen On <span
+                    class="text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-pink-600">Instagram</span>
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 max-w-4xl mx-auto">
+                <!-- Story 1 -->
+                <div class="flex flex-col items-center">
+                    <div
+                        class="relative w-full aspect-[9/16] rounded-3xl overflow-hidden shadow-2xl mb-8 group cursor-pointer border-4 border-gray-900/5">
+                        <img src="assets/main_page/story_1.png" alt="Influencer Story 1"
+                            class="w-full h-full object-cover transition duration-700 group-hover:scale-105">
+                        <div class="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-colors"></div>
+                        <div
+                            class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                            <span
+                                class="material-symbols-outlined text-white text-6xl drop-shadow-lg">play_circle</span>
+                        </div>
+                    </div>
+                    <a href="https://www.instagram.com/s/aGlnaGxpZ2h0OjE4MDM3MDk2MTQ1NjY3ODUw?story_media_id=3727961712831222240_66650912522"
+                        target="_blank"
+                        class="inline-flex items-center gap-2 px-8 py-3 rounded-full bg-[#E1306C] text-white font-bold uppercase tracking-wider hover:bg-[#C13584] transition-all transform hover:-translate-y-1 shadow-lg hover:shadow-xl">
+                        <span class="material-symbols-outlined text-xl">smart_display</span>
+                        Open Story
+                    </a>
+                </div>
+
+                <!-- Story 2 -->
+                <div class="flex flex-col items-center">
+                    <div
+                        class="relative w-full aspect-[9/16] rounded-3xl overflow-hidden shadow-2xl mb-8 group cursor-pointer border-4 border-gray-900/5">
+                        <img src="assets/main_page/story_2.png" alt="Influencer Story 2"
+                            class="w-full h-full object-cover transition duration-700 group-hover:scale-105">
+                        <div class="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-colors"></div>
+                        <div
+                            class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                            <span
+                                class="material-symbols-outlined text-white text-6xl drop-shadow-lg">play_circle</span>
+                        </div>
+                    </div>
+                    <a href="https://www.instagram.com/s/aGlnaGxpZ2h0OjE4MDM3MDk2MTQ1NjY3ODUw?story_media_id=3787560607881830179_66650912522"
+                        target="_blank"
+                        class="inline-flex items-center gap-2 px-8 py-3 rounded-full bg-[#E1306C] text-white font-bold uppercase tracking-wider hover:bg-[#C13584] transition-all transform hover:-translate-y-1 shadow-lg hover:shadow-xl">
+                        <span class="material-symbols-outlined text-xl">smart_display</span>
+                        Open Story
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+    <footer class="bg-gray-900 dark:bg-black text-white pt-20 pb-10 border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
+                <div class="col-span-1 md:col-span-1">
+                    <a class="font-display text-3xl tracking-wider uppercase text-white mb-6 block" href="#">
+                        Sneaker <span class="text-secondary">Pehno</span>
+                    </a>
+                    <p class="text-gray-400 text-sm mb-6">
+                        Bringing the freshest kicks to your doorstep. Authentic, verified, and always on point.
+                    </p>
+                    <div class="flex gap-4">
+                        <a class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-secondary transition-colors text-white"
+                            href="#">
+                            <span class="material-icons-outlined text-sm">facebook</span>
+                        </a>
+                        <a class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-secondary transition-colors text-white"
+                            href="#">
+                            <span class="material-icons-outlined text-sm">photo_camera</span>
+                        </a>
+                        <a class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-secondary transition-colors text-white"
+                            href="#">
+                            <span class="material-icons-outlined text-sm">alternate_email</span>
+                        </a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="font-bold text-primary uppercase tracking-widest text-sm mb-6">Shop</h4>
+                    <ul class="space-y-4 text-gray-400 text-sm">
+                        <li><a class="hover:text-white transition-colors" href="#">New Arrivals</a></li>
+                        <li><a class="hover:text-white transition-colors" href="#">Best Sellers</a></li>
+                        <li><a class="hover:text-white transition-colors" href="#">Upcoming Drops</a></li>
+                        <li><a class="hover:text-white transition-colors" href="#">Sale</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-primary uppercase tracking-widest text-sm mb-6">Help</h4>
+                    <ul class="space-y-4 text-gray-400 text-sm">
+                        <li><a class="hover:text-white transition-colors" href="#">Shipping &amp; Delivery</a></li>
+                        <li><a class="hover:text-white transition-colors" href="#">Returns &amp; Exchanges</a></li>
+                        <li><a class="hover:text-white transition-colors" href="#">Size Guide</a></li>
+                        <li><a class="hover:text-white transition-colors" href="#">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-primary uppercase tracking-widest text-sm mb-6">Contact</h4>
+                    <ul class="space-y-4 text-gray-400 text-sm">
+                        <li class="flex items-start gap-3">
+                            <span class="material-icons-outlined text-secondary text-lg">location_on</span>
+                            <span>123 Sneaker Street,<br />Urban District, NY 10012</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <span class="material-icons-outlined text-secondary text-lg">email</span>
+                            <span>hello@sneakerpehno.com</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <span class="material-icons-outlined text-secondary text-lg">call</span>
+                            <span>+1 (555) 123-4567</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-xs text-gray-500">&copy; 2026, SNEAKER PEHNO, Built by Rohit R &middot; Privacy policy
+                </p>
+                <div class="flex gap-6">
+                    <a class="text-gray-500 hover:text-white text-xs transition-colors" href="#">Privacy Policy</a>
+                    <a class="text-gray-500 hover:text-white text-xs transition-colors" href="#">Terms of
+                        Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <script>
+        // Initialize Scrollreveal
+        const sr = ScrollReveal({
+            origin: "bottom",
+            distance: "60px",
+            duration: 1000,
+            delay: 100,
+            reset: false, // Set to false to prevent animations from replaying
+        });
+        sr.reveal(".group", { interval: 100 });
+
+        // --- Day/Night Toggle Logic ---
+        const toggleButton = document.getElementById('theme-toggle');
+        const themeIcon = document.getElementById('theme-icon');
+        const logoViewer = document.getElementById('logo-viewer');
+        // const nightSkyLayer = document.getElementById('night-sky-layer');
+        const htmlElement = document.documentElement;
+
+        // Check local storage or system preference
+        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            htmlElement.classList.add('dark');
+            setNightMode();
+        } else {
+            htmlElement.classList.remove('dark');
+            setDayMode();
+        }
+
+        function setDayMode() {
+            themeIcon.textContent = 'light_mode'; // Sun icon
+            logoViewer.setAttribute('skybox-image', 'assets/main_page/bluesky_360.jpg');
+            logoViewer.setAttribute('environment-image', 'assets/main_page/bluesky_360.jpg');
+        }
+
+        function setNightMode() {
+            themeIcon.textContent = 'dark_mode'; // Moon icon
+            logoViewer.setAttribute('skybox-image', 'assets/main_page/nightsky_360.png');
+            logoViewer.setAttribute('environment-image', 'assets/main_page/nightsky_360.png');
+        }
+
+        toggleButton.addEventListener('click', () => {
+            if (htmlElement.classList.contains('dark')) {
+                htmlElement.classList.remove('dark');
+                localStorage.theme = 'light';
+                setDayMode();
+            } else {
+                htmlElement.classList.add('dark');
+                localStorage.theme = 'dark';
+                setNightMode();
+            }
+        });
+    </script>
+    <script>
+        // Search Functionality
+        const searchInput = document.getElementById('search-input');
+        const searchToggle = document.getElementById('search-toggle');
+        const searchContainer = document.getElementById('search-container');
+
+        if (searchToggle && searchContainer && searchInput) {
+            // Toggle search on click
+            searchToggle.addEventListener('click', function (e) {
+                e.stopPropagation();
+                const isOpen = searchContainer.classList.contains('active');
+
+                if (isOpen) {
+                    // Close
+                    searchContainer.classList.remove('active');
+                    searchContainer.classList.remove('w-[280px]', 'opacity-100');
+                    searchContainer.classList.add('w-0', 'opacity-0');
+                    // Optional: Blur input
+                    searchInput.blur();
+                } else {
+                    // Open
+                    searchContainer.classList.add('active');
+                    searchContainer.classList.remove('w-0', 'opacity-0');
+                    searchContainer.classList.add('w-[280px]', 'opacity-100');
+                    // Focus input after transition slightly
+                    setTimeout(() => searchInput.focus(), 100);
+                }
+            });
+
+            // Close when clicking outside
+            document.addEventListener('click', function (e) {
+                if (!searchContainer.contains(e.target) && !searchToggle.contains(e.target)) {
+                    searchContainer.classList.remove('active');
+                    searchContainer.classList.remove('w-[280px]', 'opacity-100');
+                    searchContainer.classList.add('w-0', 'opacity-0');
+                }
+            });
+
+            // Handle Input Enter
+            searchInput.addEventListener('keypress', function (e) {
+                if (e.key === 'Enter') {
+                    const query = this.value.trim();
+                    if (query) {
+                        window.location.href = `pages/search/?q=${encodeURIComponent(query)}`;
+                    }
+                }
+            });
+        }
+    </script>
+    <script>
+        // Profile / Auth Logic
+        document.addEventListener('DOMContentLoaded', () => {
+            const user = JSON.parse(localStorage.getItem('user'));
+            const profileBtn = document.getElementById('profile-btn');
+            const userNameEl = document.getElementById('user-name');
+            const actionLogin = document.getElementById('action-login');
+            const actionLogout = document.getElementById('action-logout');
+            const profileIcon = document.getElementById('profile-icon');
+
+            if (user && user.name) {
+                // User is logged in
+                userNameEl.textContent = user.name;
+                actionLogin.classList.add('hidden');
+                actionLogout.classList.remove('hidden');
+
+                // Optional: Change icon to initials
+                // profileIcon.textContent = 'account_circle'; 
+            } else {
+                // User is guest
+                userNameEl.textContent = 'Guest';
+                actionLogin.classList.remove('hidden');
+                actionLogout.classList.add('hidden');
+            }
+
+            // Handle Clicks
+            profileBtn.addEventListener('click', () => {
+                if (!user) {
+                    window.location.href = '/pages/auth/';
+                }
+            });
+
+            actionLogin.addEventListener('click', (e) => {
+                e.stopPropagation();
+                window.location.href = '/pages/auth/';
+            });
+
+            actionLogout.addEventListener('click', (e) => {
+                e.stopPropagation();
+                localStorage.removeItem('user');
+                window.location.reload();
+            });
+        });
+    </script>
+    <script src="assets/products.js"></script>
+    <script src="assets/js/cart.js"></script>
+    
+    <!-- Test Script -->
+    <script>
+        // Test product loading immediately
+        setTimeout(() => {
+            console.log('Testing product loading...');
+            fetch('/api/products?' + new Date().getTime())
+                .then(response => response.json())
+                .then(products => {
+                    console.log('Test: Found', products.length, 'products');
+                    console.log('Test: New products found:', products.filter(p => p.id === '8c9203f6-7c10-4be1-ba6a-dfa34ba41840' || p.id === 'b006ee61-c579-4183-9575-c56c5810fe62'));
+                    
+                    // Try to manually render
+                    const grid = document.querySelector('.grid.grid-cols-2.md\\:grid-cols-4');
+                    if (grid) {
+                        console.log('Test: Found grid, rendering products...');
+                        grid.innerHTML = products.slice(0, 8).map(product => `
+                            <a href="/pages/product/?id=${product.id}" class="group block">
+                                <div class="relative aspect-square bg-[#F5F5F7] mb-3 overflow-hidden">
+                                    <span class="absolute bottom-3 left-3 bg-white text-xs font-bold px-3 py-1 rounded-full shadow-sm z-10">
+                                        ${product.stock > 0 ? 'In Stock' : 'Out of Stock'}
+                                    </span>
+                                    <img src="${product.image || `https://picsum.photos/seed/${product.id}/300/300.jpg`}" alt="${product.name}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                                </div>
+                                <h3 class="font-bold text-sm mb-1 group-hover:text-indigo-600 transition-colors">${product.name}</h3>
+                                <p class="text-xs text-gray-600 mb-2">${product.brand || ''}</p>
+                                <div class="flex items-center justify-between">
+                                    <span class="font-bold text-sm">₹${product.price}</span>
+                                    <button class="bg-black text-white px-3 py-1 rounded-full text-xs hover:bg-gray-800 transition-colors">
+                                        Add to Cart
+                                    </button>
+                                </div>
+                            </a>
+                        `).join('');
+                        console.log('Test: Products rendered successfully!');
+                    } else {
+                        console.error('Test: Grid not found');
+                    }
+                })
+                .catch(error => console.error('Test: Error loading products:', error));
+        }, 1000);
+    </script>
+
+</body>
+
+</html>

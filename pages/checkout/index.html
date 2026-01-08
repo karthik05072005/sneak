@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - Sneaker Pehno</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Urbanist', sans-serif;
+        }
+
+
+
+        .floating-label-group {
+            position: relative;
+        }
+
+        .floating-label-group input:focus+label,
+        .floating-label-group input:not(:placeholder-shown)+label {
+            transform: translateY(-1.5rem) scale(0.85);
+            color: #3b82f6;
+        }
+    </style>
+</head>
+
+<body class="bg-white text-gray-800 antialiased">
+
+    <div class="flex flex-col lg:flex-row min-h-screen">
+        <!-- Left Column: Form -->
+        <div class="lg:w-[58%] w-full px-5 py-8 lg:px-12 lg:py-14 border-r border-gray-200">
+            <!-- Header -->
+            <header class="mb-8">
+                <a href="../../code.html" class="text-2xl font-bold tracking-tight text-gray-900">SNEAKER PEHNO</a>
+                <!-- Breadcrumbs -->
+                <nav class="mt-4 text-xs flex items-center gap-2 text-gray-500">
+                    <a href="../cart/" class="text-blue-600 hover:underline">Cart</a>
+                    <span class="material-symbols-outlined text-[10px]">></span>
+                    <span class="text-gray-900 font-medium">Information</span>
+                    <span class="material-symbols-outlined text-[10px]">></span>
+                    <span>Shipping</span>
+                    <span class="material-symbols-outlined text-[10px]">></span>
+                    <span>Payment</span>
+                </nav>
+            </header>
+
+            <main class="max-w-xl">
+                <!-- Contact -->
+                <section class="mb-10">
+                    <div class="flex justify-between items-center mb-3">
+                        <h2 class="text-lg font-bold">Contact</h2>
+                        <a href="/pages/auth/" class="text-sm text-blue-600 hover:underline cursor-pointer">Sign in</a>
+                    </div>
+                    <input type="text" placeholder="Email or mobile phone number"
+                        class="w-full border border-gray-300 rounded px-3 py-3 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none placeholder-gray-500">
+                    <div class="mt-3 flex items-center gap-2">
+                        <input type="checkbox" id="news"
+                            class="w-4 h-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500">
+                        <label for="news" class="text-sm text-gray-600">Email me with news and offers</label>
+                    </div>
+                </section>
+
+                <!-- Delivery -->
+                <section class="mb-10">
+                    <h2 class="text-lg font-bold mb-4">Delivery</h2>
+                    <div class="space-y-3">
+                        <!-- Country -->
+                        <div class="relative">
+                            <select
+                                class="w-full border border-gray-300 rounded px-3 py-3 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none appearance-none bg-white">
+                                <option>India</option>
+                            </select>
+                            <div
+                                class="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-xs text-gray-500">
+                                ▼</div>
+                            <label
+                                class="absolute text-[10px] text-gray-500 left-3 top-0 transform translate-y-1 bg-white px-1">Country/Region</label>
+                        </div>
+
+                        <!-- Name -->
+                        <div class="flex gap-3">
+                            <input type="text" placeholder="First name (optional)"
+                                class="w-1/2 border border-gray-300 rounded px-3 py-3 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none placeholder-gray-500">
+                            <input type="text" id="input-lastname" placeholder="Last name"
+                                class="w-1/2 border border-gray-300 rounded px-3 py-3 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none placeholder-gray-500">
+                        </div>
+
+                        <!-- Address -->
+                        <div class="relative">
+                            <input type="text" id="input-address" placeholder="Address"
+                                class="w-full border border-gray-300 rounded px-3 py-3 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none placeholder-gray-500">
+                            <span class="absolute right-3 top-1/2 -translate-y-1/2 opacity-50 text-lg">🔍</span>
+                        </div>
+
+                        <!-- Apartment -->
+                        <input type="text" placeholder="Apartment, suite, etc. (optional)"
+                            class="w-full border border-gray-300 rounded px-3 py-3 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none placeholder-gray-500">
+
+                        <!-- City/State/Pin -->
+                        <div class="flex gap-3">
+                            <input type="text" id="input-city" placeholder="City"
+                                class="w-1/3 border border-gray-300 rounded px-3 py-3 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none placeholder-gray-500">
+                            <div class="relative w-1/3">
+                                <select
+                                    class="w-full border border-gray-300 rounded px-3 py-3 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none appearance-none bg-white">
+                                    <option value="" disabled selected>Select State</option>
+                                    <option>Andaman and Nicobar Islands</option>
+                                    <option>Andhra Pradesh</option>
+                                    <option>Arunachal Pradesh</option>
+                                    <option>Assam</option>
+                                    <option>Bihar</option>
+                                    <option>Chandigarh</option>
+                                    <option>Chhattisgarh</option>
+                                    <option>Dadra and Nagar Haveli and Daman and Diu</option>
+                                    <option>Delhi</option>
+                                    <option>Goa</option>
+                                    <option>Gujarat</option>
+                                    <option>Haryana</option>
+                                    <option>Himachal Pradesh</option>
+                                    <option>Jammu and Kashmir</option>
+                                    <option>Jharkhand</option>
+                                    <option>Karnataka</option>
+                                    <option>Kerala</option>
+                                    <option>Ladakh</option>
+                                    <option>Lakshadweep</option>
+                                    <option>Madhya Pradesh</option>
+                                    <option>Maharashtra</option>
+                                    <option>Manipur</option>
+                                    <option>Meghalaya</option>
+                                    <option>Mizoram</option>
+                                    <option>Nagaland</option>
+                                    <option>Odisha</option>
+                                    <option>Puducherry</option>
+                                    <option>Punjab</option>
+                                    <option>Rajasthan</option>
+                                    <option>Sikkim</option>
+                                    <option>Tamil Nadu</option>
+                                    <option>Telangana</option>
+                                    <option>Tripura</option>
+                                    <option>Uttar Pradesh</option>
+                                    <option>Uttarakhand</option>
+                                    <option>West Bengal</option>
+                                </select>
+                                <div
+                                    class="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-xs text-gray-500">
+                                    ▼</div>
+                                <label
+                                    class="absolute text-[10px] text-gray-500 left-3 top-0 transform translate-y-1 bg-white px-1">State</label>
+                            </div>
+                            <input type="text" id="input-pincode" placeholder="PIN code"
+                                class="w-1/3 border border-gray-300 rounded px-3 py-3 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none placeholder-gray-500">
+                        </div>
+
+                        <!-- Phone -->
+                        <div class="relative">
+                            <input type="tel" id="input-phone" placeholder="Phone"
+                                class="w-full border border-gray-300 rounded px-3 py-3 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none placeholder-gray-500">
+                            <span
+                                class="absolute right-3 top-1/2 -translate-y-1/2 opacity-50 text-lg cursor-help">?</span>
+                        </div>
+
+                        <div class="flex items-center gap-2 mt-2">
+                            <input type="checkbox" id="save-info"
+                                class="w-4 h-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500">
+                            <label for="save-info" class="text-sm text-gray-600">Save this information for next
+                                time</label>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Shipping Method -->
+                <section class="mb-10">
+                    <h2 class="text-lg font-bold mb-4">Shipping method</h2>
+                    <div class="bg-[#F6F6F6] text-gray-500 text-sm p-4 rounded text-center border border-gray-200">
+                        Enter your shipping address to view available shipping methods.
+                    </div>
+                </section>
+
+                <!-- Payment -->
+                <section class="mb-10">
+                    <h2 class="text-lg font-bold mb-1">Payment</h2>
+                    <p class="text-sm text-gray-500 mb-4">All transactions are secure and encrypted.</p>
+
+                    <!-- Payment Box -->
+                    <div class="border border-blue-500 rounded bg-[#F0F5FF] overflow-hidden">
+                        <div class="p-4 flex items-center justify-between">
+                            <span class="font-medium text-sm text-blue-800">Razorpay Secure (UPI, Cards, Int'l Cards,
+                                Wallets)</span>
+                            <div class="flex gap-1">
+                                <!-- Payment Icons Placeholders -->
+                                <span
+                                    class="bg-white border rounded px-1 py-0.5 text-[10px] font-bold text-blue-700 italic">UPI</span>
+                                <span
+                                    class="bg-white border rounded px-1 py-0.5 text-[10px] font-bold text-blue-900">VISA</span>
+                                <span
+                                    class="bg-white border rounded px-1 py-0.5 text-[10px] font-bold text-red-500">Master</span>
+                                <span class="bg-white border rounded px-1 py-0.5 text-[10px] text-gray-500">+10</span>
+                            </div>
+                        </div>
+                        <div
+                            class="bg-[#F8F8F8] border-t border-gray-200 p-8 flex flex-col items-center justify-center text-center">
+                            <div
+                                class="w-24 h-16 border border-gray-300 rounded mb-4 flex items-center justify-center bg-white relative">
+                                <span class="absolute top-2 w-16 h-1 bg-gray-100"></span>
+                                <span
+                                    class="absolute bottom-2 right-2 w-4 h-4 rounded-full border border-gray-300 flex items-center justify-center text-[8px]">→</span>
+                            </div>
+                            <p class="text-xs text-gray-600 max-w-xs">
+                                After clicking "Pay now", you will be redirected to Razorpay Secure (UPI, Cards, Int'l
+                                Cards, Wallets) to complete your purchase securely.
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Billing Address -->
+                <section class="mb-10">
+                    <h2 class="text-lg font-bold mb-4">Billing address</h2>
+                    <div class="border border-gray-300 rounded overflow-hidden">
+                        <div class="flex items-center gap-3 p-4 bg-[#F0F5FF] border-b border-blue-200">
+                            <input type="radio" name="billing" checked
+                                class="w-4 h-4 text-blue-600 border-gray-300 focus:ring-blue-500">
+                            <label class="text-sm font-medium text-gray-900">Same as shipping address</label>
+                        </div>
+                        <div class="flex items-center gap-3 p-4 bg-white">
+                            <input type="radio" name="billing"
+                                class="w-4 h-4 text-blue-600 border-gray-300 focus:ring-blue-500">
+                            <label class="text-sm text-gray-600">Use a different billing address</label>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Add Tip -->
+                <section class="mb-10">
+                    <h2 class="text-lg font-bold mb-4">Add tip</h2>
+                    <div class="border border-gray-300 rounded p-4 bg-[#FAFAFA]">
+                        <div class="flex items-center gap-2 mb-4">
+                            <input type="checkbox" checked
+                                class="w-4 h-4 text-blue-600 rounded border-gray-300 focus:ring-blue-500">
+                            <span class="text-sm font-medium">Show your support for the team at SNEAKER PEHNO</span>
+                        </div>
+                        <div class="grid grid-cols-4 gap-2 mb-4">
+                            <button
+                                class="bg-white border rounded py-2 text-xs flex flex-col items-center hover:border-blue-500 transition-colors">
+                                <span class="font-bold">10%</span>
+                                <span class="text-gray-500">₹170.00</span>
+                            </button>
+                            <button
+                                class="bg-white border rounded py-2 text-xs flex flex-col items-center hover:border-blue-500 transition-colors">
+                                <span class="font-bold">15%</span>
+                                <span class="text-gray-500">₹255.00</span>
+                            </button>
+                            <button
+                                class="bg-white border rounded py-2 text-xs flex flex-col items-center hover:border-blue-500 transition-colors">
+                                <span class="font-bold">20%</span>
+                                <span class="text-gray-500">₹340.00</span>
+                            </button>
+                            <button
+                                class="bg-[#F0F5FF] border border-blue-600 rounded py-2 text-xs font-medium text-blue-800">
+                                None
+                            </button>
+                        </div>
+                        <div class="flex">
+                            <div class="relative w-full">
+                                <input type="text" placeholder="Custom tip"
+                                    class="w-full border border-gray-300 rounded-l px-3 py-3 text-sm focus:outline-none focus:ring-1 focus:ring-blue-500">
+                                <div
+                                    class="absolute right-2 top-1/2 -translate-y-1/2 text-gray-400 font-bold flex gap-2">
+                                    <span class="cursor-pointer hover:text-black">-</span>
+                                    <span class="cursor-pointer hover:text-black">+</span>
+                                </div>
+                            </div>
+                            <button
+                                class="bg-[#F6F6F6] text-gray-400 text-sm font-bold px-4 rounded-r border-y border-r border-gray-300">Add
+                                tip</button>
+                        </div>
+                        <p class="text-xs text-gray-500 mt-2">Thank you, we appreciate it.</p>
+                    </div>
+                </section>
+
+                <!-- Pay Now Button -->
+                <button onclick="validateAndPay()"
+                    class="w-full bg-[#1773B0] hover:bg-[#105a8d] text-white font-bold py-4 rounded-md transition-colors text-lg shadow-sm">
+                    Pay now
+                </button>
+
+                <!-- Footer -->
+                <footer class="mt-8 pt-4 border-t border-gray-200 flex justify-between items-center">
+                    <a href="#" class="text-xs text-blue-600 hover:underline">Privacy policy</a>
+                    <a href="failure.html" class="text-xs text-red-400 hover:text-red-600 hover:underline">Cancel or
+                        Simulate Failure</a>
+                </footer>
+            </main>
+        </div>
+
+        <!-- Right Column: Order Summary (Sidebar) -->
+        <div class="lg:w-[42%] w-full bg-[#FAFAFA] border-l border-gray-200 px-5 py-8 lg:px-10 lg:py-14">
+            <div id="order-summary-container" class="max-w-md">
+                <!-- Javascript will inject items here -->
+                <div id="cart-items-summary" class="space-y-4 mb-6">
+                    <!-- Dynamic Item Item -->
+                </div>
+
+                <!-- Discount Code -->
+                <div class="flex gap-3 mb-6 pb-6 border-b border-gray-200/60">
+                    <input type="text" placeholder="Discount code"
+                        class="flex-1 border border-gray-300 rounded px-3 py-3 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none placeholder-gray-500 bg-white">
+                    <button
+                        class="bg-[#E3E3E3] text-gray-500 font-bold px-6 py-3 rounded text-sm hover:bg-gray-300 hover:text-gray-700 transition-colors">Apply</button>
+                </div>
+
+                <!-- Calculations -->
+                <div class="space-y-2 mb-6 pb-6 border-b border-gray-200/60 text-sm text-gray-600">
+                    <div class="flex justify-between">
+                        <span>Subtotal</span>
+                        <span class="font-medium text-gray-900" id="summary-subtotal">₹0.00</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span>Shipping</span>
+                        <span class="text-xs">Enter shipping address</span>
+                    </div>
+                </div>
+
+                <!-- Total -->
+                <div class="flex justify-between items-center">
+                    <span class="font-bold text-lg text-gray-800">Total</span>
+                    <div class="flex items-center gap-2">
+                        <span class="text-xs text-gray-500 font-medium">INR</span>
+                        <span class="text-2xl font-bold text-gray-900" id="summary-total">₹0.00</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        async function validateAndPay() {
+            const lastName = document.getElementById('input-lastname'); // Note: Make sure IDs match!
+            const address = document.getElementById('input-address');
+            const city = document.getElementById('input-city');
+            const pincode = document.getElementById('input-pincode');
+            const phone = document.getElementById('input-phone');
+            const emailInput = document.getElementById('input-email-or-phone');
+            const state = document.querySelector('select'); // Simplification
+
+            let isValid = true;
+            let firstErrorField = null;
+
+            // Reset borders
+            [lastName, address, city, pincode, phone].forEach(el => {
+                if (el) el.classList.remove('border-red-500', 'ring-2', 'ring-red-200');
+            });
+
+            // Validation Logic
+            if (!lastName.value.trim()) {
+                lastName.classList.add('border-red-500', 'ring-2', 'ring-red-200');
+                if (!firstErrorField) firstErrorField = lastName;
+                isValid = false;
+            }
+            if (!address.value.trim()) {
+                address.classList.add('border-red-500', 'ring-2', 'ring-red-200');
+                if (!firstErrorField) firstErrorField = address;
+                isValid = false;
+            }
+            if (!city.value.trim()) {
+                city.classList.add('border-red-500', 'ring-2', 'ring-red-200');
+                if (!firstErrorField) firstErrorField = city;
+                isValid = false;
+            }
+            if (!pincode.value.trim()) {
+                pincode.classList.add('border-red-500', 'ring-2', 'ring-red-200');
+                if (!firstErrorField) firstErrorField = pincode;
+                isValid = false;
+            }
+            if (!phone.value.trim()) {
+                phone.classList.add('border-red-500', 'ring-2', 'ring-red-200');
+                if (!firstErrorField) firstErrorField = phone;
+                isValid = false;
+            }
+
+            if (!isValid) {
+                if (firstErrorField) {
+                    firstErrorField.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    firstErrorField.focus();
+                }
+                return;
+            }
+
+            // Show Processing AI
+            const payBtn = document.querySelector('button.w-full.bg-black.text-white');
+            const originalText = payBtn.innerHTML;
+            payBtn.innerHTML = `<div class="flex items-center justify-center gap-2"><span class="animate-spin h-4 w-4 border-2 border-white border-t-transparent rounded-full"></span> Processing...</div>`;
+            payBtn.disabled = true;
+
+            try {
+                // Prepare Payload
+                const user = JSON.parse(localStorage.getItem('user')) || {};
+                const cart = JSON.parse(localStorage.getItem('user_cart')) || [];
+
+                // Calculate Total
+                const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+                const total = subtotal;
+
+                const orderData = {
+                    email: user.email || (emailInput ? emailInput.value : 'guest@example.com'),
+                    cart: cart,
+                    shipping: {
+                        name: lastName.value,
+                        address: address.value,
+                        city: city.value,
+                        state: state ? state.value : '',
+                        pincode: pincode.value,
+                        phone: phone.value
+                    },
+                    total: total
+                };
+
+                // Send Request
+                const response = await fetch('http://localhost:8080/api/orders', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(orderData)
+                });
+
+                const result = await response.json();
+
+                if (response.ok) {
+                    localStorage.removeItem('user_cart');
+                    window.location.href = 'success.html';
+                } else {
+                    throw new Error(result.error || 'Server error');
+                }
+
+            } catch (err) {
+                console.error(err);
+                alert('Order Failed: ' + err.message);
+                payBtn.innerHTML = originalText;
+                payBtn.disabled = false;
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const cartItemsContainer = document.getElementById('cart-items-summary');
+            const summarySubtotal = document.getElementById('summary-subtotal');
+            const summaryTotal = document.getElementById('summary-total');
+
+            // Load Cart from LocalStorage
+            let cart = JSON.parse(localStorage.getItem('user_cart')) || [];
+
+            // Render Items
+            let total = 0;
+            cartItemsContainer.innerHTML = ''; // Clear skeleton
+
+            cart.forEach(item => {
+                const itemTotal = item.price * item.quantity;
+                total += itemTotal;
+
+                // Normalize Image Path Logic
+                // 1. Strip any existing "../" prefixes to get the clean path starting with "assets/"
+                // 2. Prepend "../../" to make it relative to pages/checkout/
+                let cleanImagePath = item.image.replace(/(\.\.\/)+/g, ''); // Removes all ../
+                if (cleanImagePath.startsWith('/')) cleanImagePath = cleanImagePath.substring(1); // Remove leading slash if any
+                const finalImagePath = `../../${cleanImagePath}`;
+
+                const itemRow = document.createElement('div');
+                itemRow.className = 'flex items-center gap-4';
+                itemRow.innerHTML = `
+                    <div class="relative w-16 h-16 border border-gray-200 rounded-lg overflow-hidden bg-white shrink-0">
+                        <img src="${finalImagePath}" alt="${item.name}" class="w-full h-full object-contain">
+                        <span class="absolute -top-2 -right-2 bg-gray-500 text-white text-[10px] font-bold w-5 h-5 flex items-center justify-center rounded-full border-2 border-white opacity-90">${item.quantity}</span>
+                    </div>
+                    <div class="flex-1">
+                        <h3 class="text-sm font-bold text-gray-900 leading-tight">${item.name}</h3>
+                        <p class="text-xs text-gray-500 mt-0.5">${item.size ? item.size : 'One Size'}</p>
+                    </div>
+                    <div class="text-sm font-medium text-gray-900">
+                        ₹${itemTotal.toLocaleString('en-IN', { minimumFractionDigits: 2 })}
+                    </div>
+                `;
+                cartItemsContainer.appendChild(itemRow);
+            });
+
+            // Update Totals
+            const formattedTotal = '₹' + total.toLocaleString('en-IN', { minimumFractionDigits: 2 });
+            summarySubtotal.textContent = formattedTotal;
+            summaryTotal.textContent = formattedTotal;
+        });
+    </script>
+</body>
+
+</html>

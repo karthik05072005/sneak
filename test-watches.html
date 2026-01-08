@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Watches Test</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="p-8">
+    <h1 class="text-2xl font-bold mb-4">Watches Test Page</h1>
+    <div id="watches-grid" class="grid grid-cols-4 gap-4">
+        Loading watches...
+    </div>
+    
+    <script>
+        async function loadWatches() {
+            try {
+                console.log('Loading watches...');
+                const response = await fetch('/api/products?' + new Date().getTime());
+                const products = await response.json();
+                console.log('All products:', products);
+                
+                const watches = products.filter(p => p.category === 'watches');
+                console.log('Watches found:', watches);
+                
+                const grid = document.getElementById('watches-grid');
+                if (watches.length > 0) {
+                    grid.innerHTML = watches.map(watch => `
+                        <div class="border p-4">
+                            <h3 class="font-bold">${watch.name}</h3>
+                            <p class="text-sm">₹${watch.price}</p>
+                            <p class="text-xs text-gray-600">${watch.brand}</p>
+                            <p class="text-xs">Stock: ${watch.stock}</p>
+                            <p class="text-xs">ID: ${watch.id}</p>
+                        </div>
+                    `).join('');
+                    console.log('Watches rendered!');
+                } else {
+                    grid.innerHTML = 'No watches found';
+                    console.log('No watches in category');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                document.getElementById('watches-grid').innerHTML = 'Error loading products';
+            }
+        }
+        
+        // Load immediately
+        loadWatches();
+        
+        // Also load after 2 seconds
+        setTimeout(loadWatches, 2000);
+    </script>
+</body>
+</html>
